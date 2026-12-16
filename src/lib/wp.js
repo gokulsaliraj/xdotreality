@@ -1,5 +1,12 @@
 // src/lib/wp.js
-const WP_API = import.meta.env.PUBLIC_WP_API || 'https://cms.xdotreality.com/wp-json/wp/v2';
+const WP_API = (
+  import.meta.env.PUBLIC_WP_API || 'https://cms.xdotreality.com/wp-json/wp/v2'
+).replace(/\/$/, '');
+
+const FETCH_HEADERS = {
+  Accept: 'application/json',
+  'User-Agent': 'Mozilla/5.0 (compatible; AstroBuild/1.0; +https://xdotreality.com)',
+};
 
 const FALLBACK_POSTS = [
   {
@@ -59,34 +66,50 @@ const FALLBACK_POSTS = [
 ];
 
 export async function getPosts(limit = 10) {
+  const url = `${WP_API}/posts?_embed&per_page=${limit}`;
   try {
-    const res = await fetch(`${WP_API}/posts?_embed&per_page=${limit}`);
-    if (!res.ok) return FALLBACK_POSTS.slice(0, limit);
+    const res = await fetch(url, { headers: FETCH_HEADERS });
+    if (!res.ok) {
+      console.error(`[WP API] getPosts failed: HTTP ${res.status} ${res.statusText} (${url})`);
+      return FALLBACK_POSTS.slice(0, limit);
+    }
     const data = await res.json();
+    console.log(`[WP API] Fetched ${Array.isArray(data) ? data.length : 0} posts from WordPress.`);
     return Array.isArray(data) && data.length > 0 ? data : FALLBACK_POSTS.slice(0, limit);
-  } catch {
+  } catch (err) {
+    console.error(`[WP API] getPosts network error:`, err);
     return FALLBACK_POSTS.slice(0, limit);
   }
 }
 
 export async function getPostBySlug(slug) {
+  const url = `${WP_API}/posts?slug=${encodeURIComponent(slug)}&_embed`;
   try {
-    const res = await fetch(`${WP_API}/posts?slug=${encodeURIComponent(slug)}&_embed`);
-    if (!res.ok) return FALLBACK_POSTS.find((p) => p.slug === slug) || null;
+    const res = await fetch(url, { headers: FETCH_HEADERS });
+    if (!res.ok) {
+      console.error(`[WP API] getPostBySlug("${slug}") failed: HTTP ${res.status}`);
+      return FALLBACK_POSTS.find((p) => p.slug === slug) || null;
+    }
     const data = await res.json();
     return data[0] || FALLBACK_POSTS.find((p) => p.slug === slug) || null;
-  } catch {
+  } catch (err) {
+    console.error(`[WP API] getPostBySlug("${slug}") network error:`, err);
     return FALLBACK_POSTS.find((p) => p.slug === slug) || null;
   }
 }
 
 export async function getPageBySlug(slug) {
+  const url = `${WP_API}/pages?slug=${encodeURIComponent(slug)}&_embed`;
   try {
-    const res = await fetch(`${WP_API}/pages?slug=${encodeURIComponent(slug)}&_embed`);
-    if (!res.ok) return null;
+    const res = await fetch(url, { headers: FETCH_HEADERS });
+    if (!res.ok) {
+      console.error(`[WP API] getPageBySlug("${slug}") failed: HTTP ${res.status}`);
+      return null;
+    }
     const data = await res.json();
     return data[0] || null;
-  } catch {
+  } catch (err) {
+    console.error(`[WP API] getPageBySlug("${slug}") network error:`, err);
     return null;
   }
 }
