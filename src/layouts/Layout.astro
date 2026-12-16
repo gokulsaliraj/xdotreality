@@ -1,0 +1,277 @@
+---
+// src/layouts/Layout.astro
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'xdot reality — Websites & Customised AR Studio',
+  description = 'Build high-converting brand websites and customised AR lenses for Snapchat, YouTube Shorts, and the web.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth bg-[#08080A] text-[#F5F5F7]">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Neo-Grotesque Font Pairing matching Lens Studio / Spectacles Aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CDN (Remove if @tailwindcss/vite is installed locally) -->
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+
+    <!-- GSAP + ScrollTrigger -->
+    <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style is:global>
+      :root {
+        --bg: #08080a;
+        --card-dark: #121215;
+        --card-elevated: #18181c;
+        --card-stone: #eae8e3;
+        --border: rgba(255, 255, 255, 0.08);
+        --yellow: #facc15;
+        --text: #f5f5f7;
+        --muted: #9ca3af;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        overflow-x: hidden;
+        max-width: 100%;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .font-grotesk {
+        font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+        letter-spacing: -0.035em;
+      }
+
+      .font-mono-label {
+        font-family: 'JetBrains Mono', monospace;
+        letter-spacing: 0.16em;
+      }
+
+      ::selection {
+        background: #facc15;
+        color: #08080a;
+      }
+
+      .hero-title {
+        font-size: clamp(2.35rem, 6.2vw, 5.25rem);
+        line-height: 1.03;
+        letter-spacing: -0.04em;
+      }
+
+      .section-title {
+        font-size: clamp(1.9rem, 4.4vw, 3.5rem);
+        line-height: 1.06;
+        letter-spacing: -0.035em;
+      }
+
+      .bento-title {
+        font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+
+      .bento-card {
+        border-radius: 26px;
+        border: 1px solid var(--border);
+        transition:
+          transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.3s ease;
+      }
+
+      @media (hover: hover) {
+        .bento-card:hover {
+          transform: translateY(-3px);
+          border-color: rgba(250, 204, 21, 0.45);
+        }
+      }
+
+      .bento-yellow-tint {
+        background:
+          radial-gradient(circle at 85% 15%, rgba(250, 204, 21, 0.35), transparent 55%),
+          radial-gradient(circle at 15% 90%, rgba(250, 204, 21, 0.18), transparent 55%),
+          #f5f4f0;
+        color: #08080a;
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#08080A] text-[#F5F5F7] min-h-screen flex flex-col">
+    <Navbar />
+
+    <main class="flex-1 pt-24 sm:pt-32">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <!-- Shared Project Brief Modal (Triggered by any [data-open-brief] button in Navbar, Footer, or Pages) -->
+    <div
+      id="briefModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="rounded-3xl bg-[#121215] border border-white/10 w-full max-w-lg max-h-[90dvh] overflow-y-auto p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <span class="font-mono-label text-[10px] uppercase text-[#FACC15] block mb-1">XDOT REALITY</span>
+            <h3 class="font-grotesk font-semibold text-xl sm:text-2xl text-white">Start a project</h3>
+          </div>
+          <button
+            id="closeModalBtn"
+            type="button"
+            class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/15 text-white text-sm flex items-center justify-center cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form id="briefForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-[#A1A1AA] mb-1.5">Name or Brand</label>
+            <input
+              type="text"
+              required
+              placeholder="Your name or company"
+              class="w-full rounded-xl bg-[#08080A] border border-white/10 focus:border-[#FACC15] outline-none px-4 py-3 text-base text-white"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-[#A1A1AA] mb-1.5">Email or WhatsApp</label>
+            <input
+              type="text"
+              required
+              placeholder="you@brand.com"
+              class="w-full rounded-xl bg-[#08080A] border border-white/10 focus:border-[#FACC15] outline-none px-4 py-3 text-base text-white"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-[#A1A1AA] mb-1.5">What are we building?</label>
+            <select
+              class="w-full rounded-xl bg-[#08080A] border border-white/10 focus:border-[#FACC15] outline-none px-4 py-3 text-base text-white"
+            >
+              <option>Brand Website / Landing Page</option>
+              <option>Customised Snapchat Lens / WebAR Filter</option>
+              <option>YouTube Effect Maker Campaign</option>
+              <option>Website + Custom AR Lens Bundle</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-[#A1A1AA] mb-1.5">Project details</label>
+            <textarea
+              rows="3"
+              placeholder="Share your goals, timeline, or campaign idea..."
+              class="w-full rounded-xl bg-[#08080A] border border-white/10 focus:border-[#FACC15] outline-none px-4 py-3 text-base text-white"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full rounded-full bg-[#FACC15] hover:bg-[#fde047] text-[#08080A] font-semibold text-sm py-3.5 transition-colors cursor-pointer"
+          >
+            Send project brief
+          </button>
+
+          <p id="formSuccess" class="hidden text-xs font-medium text-[#FACC15] text-center pt-1">
+            ✓ Brief received! We’ll get back to you within 24 hours.
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <script is:inline>
+      document.addEventListener('DOMContentLoaded', () => {
+        if (window.gsap && window.ScrollTrigger) {
+          gsap.registerPlugin(ScrollTrigger);
+
+          gsap.from('.hero-reveal', {
+            y: 22,
+            opacity: 0,
+            duration: 0.75,
+            stagger: 0.1,
+            ease: 'power3.out',
+          });
+
+          gsap.utils.toArray('.bento-card').forEach((card) => {
+            gsap.from(card, {
+              y: 24,
+              opacity: 0,
+              duration: 0.65,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 88%',
+                once: true,
+              },
+            });
+          });
+        }
+
+        // Global Project Brief Modal Controls
+        const modal = document.getElementById('briefModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const form = document.getElementById('briefForm');
+        const successMsg = document.getElementById('formSuccess');
+
+        document.querySelectorAll('[data-open-brief]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            modal?.classList.remove('hidden');
+            modal?.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+          });
+        });
+
+        function closeModal() {
+          modal?.classList.add('hidden');
+          modal?.classList.remove('flex');
+          document.body.style.overflow = '';
+        }
+
+        closeModalBtn?.addEventListener('click', closeModal);
+        modal?.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+
+        form?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          successMsg?.classList.remove('hidden');
+          setTimeout(() => {
+            form.reset();
+            successMsg?.classList.add('hidden');
+            closeModal();
+          }, 1600);
+        });
+      });
+    </script>
+  </body>
+</html>

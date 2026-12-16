@@ -1,0 +1,125 @@
+---
+// src/pages/services.astro
+import Layout from '../layouts/Layout.astro';
+
+const services = [
+  {
+    num: '01',
+    title: 'Brand Websites & Landing Pages',
+    badge: 'Web Engineering',
+    desc: 'Custom marketing websites, SaaS portals, and high-converting campaign landing pages engineered with Astro, React, WordPress, and GSAP animations.',
+    deliverables: [
+      'Responsive UI/UX Design',
+      '99+ Lighthouse Performance',
+      'Local SEO & Schema Setup',
+      'Headless CMS Integration',
+    ],
+  },
+  {
+    num: '02',
+    title: 'Custom Snapchat Lenses & WebAR',
+    badge: 'Social AR',
+    desc: 'Bespoke face filters, 3D product try-ons, festival lenses, and browser WebAR experiences crafted in Lens Studio for organic brand discovery.',
+    deliverables: [
+      '3D Face & Hand Tracking',
+      'Interactive AR Mini-Games',
+      'Snap WebAR Browser Links',
+      'Custom QR Launch Triggers',
+    ],
+  },
+  {
+    num: '03',
+    title: 'YouTube Effect Maker Campaigns',
+    badge: 'Shorts AR',
+    desc: 'High-retention interactive filters, ranking challenges, and audio-reactive effects built specifically for YouTube Shorts creators and brand drops.',
+    deliverables: [
+      'Visual Scripting Logic',
+      'Custom Shaders & Audio FX',
+      'Creator Challenge Mechanics',
+      'Multi-Device Optimization',
+    ],
+  },
+  {
+    num: '04',
+    title: 'Website Security & Cyber Awareness',
+    badge: 'Security & Training',
+    desc: 'Proactive vulnerability audits, Cloudflare WAF hardening, and practical cyber awareness programs for businesses, schools, and teams in Kerala.',
+    deliverables: [
+      'Cloudflare WAF, SSL & DNS',
+      'Malware & Vulnerability Audits',
+      'Phishing & UPI Scam Defense',
+      'On-site & Online Workshops',
+    ],
+  },
+];
+---
+
+<Layout
+  title="Services — xdot reality | Web, AR & Cyber Security in Pala, Kottayam"
+  description="Explore brand websites, custom Snapchat lenses, YouTube Shorts effects, website security audits, and cyber awareness programs from xdot reality in Pala, Kottayam."
+>
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 sm:pt-14 sm:pb-28">
+    <div class="max-w-3xl mb-12 sm:mb-14">
+      <span class="hero-reveal font-mono-label text-[11px] uppercase text-[#FACC15] block mb-3">
+        CAPABILITIES &amp; SERVICES • PALA, KOTTAYAM
+      </span>
+      <h1 class="hero-reveal font-grotesk font-bold text-3xl sm:text-5xl lg:text-[56px] leading-[1.08] tracking-tight text-white mb-5">
+        Full-stack web, custom AR, and{' '}
+        <span class="text-[#FACC15]">web security</span> under one roof.
+      </h1>
+      <p class="hero-reveal text-base sm:text-lg text-[#A1A1AA] leading-relaxed">
+        From sub-second brand websites and viral camera filters to website hardening and cyber awareness sessions, every deliverable is built to drive measurable growth.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {
+        services.map((s) => (
+          <div class="bento-card bg-[#121215] p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="font-mono-label text-xs text-[#FACC15]">
+                  {s.num} / {s.badge.toUpperCase()}
+                </span>
+                <span class="rounded-full bg-white/[0.06] border border-white/10 px-3 py-1 text-[11px] font-medium text-[#D4D4D8]">
+                  {s.badge}
+                </span>
+              </div>
+
+              <h2 class="font-grotesk font-semibold text-xl text-white mb-2.5">{s.title}</h2>
+              <p class="text-sm text-[#A1A1AA] leading-relaxed mb-6">{s.desc}</p>
+            </div>
+
+            <div>
+              <div class="pt-5 border-t border-white/[0.07] grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6">
+                {s.deliverables.map((item) => (
+                  <div class="flex items-center gap-2 text-xs sm:text-sm text-[#D4D4D8]">
+                    <span class="text-[#FACC15]">✓</span>
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <a
+                  href="/#start-project"
+                  class="rounded-full bg-[#FACC15] hover:bg-[#fde047] text-[#08080A] text-xs font-semibold px-5 py-2.5 transition-colors"
+                >
+                  Request this service →
+                </a>
+                <a
+                  href="https://wa.me/918281642394"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-full border border-white/15 hover:border-[#FACC15] text-white text-xs font-medium px-4 py-2.5 transition-colors"
+                >
+                  WhatsApp ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,140 @@
+---
+// src/pages/blog/index.astro
+import Layout from '../../layouts/Layout.astro';
+import { getPosts, formatDate } from '../../lib/wp.js';
+
+const posts = await getPosts(12);
+const categories = [
+  'All',
+  ...new Set(
+    posts
+      .map((p) => p._embedded?.['wp:term']?.[0]?.[0]?.name)
+      .filter(Boolean)
+  ),
+];
+---
+
+<Layout
+  title="Blog — xdot reality | Web, AR & Cyber Security Insights"
+  description="Field notes and insights on web engineering, headless WordPress, Snapchat Lens Studio, YouTube effects, and cyber security from xdot reality in Pala, Kottayam."
+>
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 sm:pt-20 sm:pb-28">
+    <div class="max-w-3xl mb-10 sm:mb-12">
+      <span class="hero-reveal font-mono-label text-[11px] uppercase text-[#FACC15] block mb-3">
+        JOURNAL &amp; INSIGHTS • PALA, KOTTAYAM
+      </span>
+      <h1 class="hero-reveal font-grotesk font-bold text-4xl sm:text-6xl lg:text-[64px] leading-[1.06] tracking-[-0.03em] text-white mb-6">
+        Web, AR &amp;{' '}
+        <span class="text-[#FACC15]">creative engineering.</span>
+      </h1>
+      <p class="hero-reveal text-base sm:text-lg text-[#A1A1AA] leading-relaxed">
+        Field notes from building fast websites, headless CMS platforms, viral augmented reality lenses, and practical web security.
+      </p>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-8" id="blogFilters">
+      {
+        categories.map((cat, idx) => (
+          <button
+            type="button"
+            data-cat={cat}
+            class:list={[
+              'blog-filter-btn shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer',
+              idx === 0
+                ? 'bg-[#FACC15] text-[#08080A] font-semibold'
+                : 'border border-white/12 bg-[#121215] text-[#A1A1AA] hover:text-white',
+            ]}
+          >
+            {cat}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Posts Bento Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="blogGrid">
+      {
+        posts.map((post) => {
+          const category = post._embedded?.['wp:term']?.[0]?.[0]?.name || 'Studio Note';
+          const featuredImg = post._embedded?.['wp:featuredmedia']?.[0]?.source_url;
+
+          return (
+            <a
+              href={`/blog/${post.slug}`}
+              data-category={category}
+              class="blog-card bento-card bg-[#121215] overflow-hidden flex flex-col justify-between group"
+            >
+              <div>
+                {featuredImg ? (
+                  <div class="aspect-[16/9] bg-[#09090B] overflow-hidden border-b border-white/[0.06]">
+                    <img
+                      src={featuredImg}
+                      alt={post.title.rendered.replace(/<[^>]*>/g, '')}
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                  </div>
+                ) : (
+                  <div class="h-2 bg-gradient-to-r from-[#FACC15] to-[#FACC15]/20" />
+                )}
+
+                <div class="p-6 sm:p-7">
+                  <div class="flex items-center justify-between gap-2 text-xs text-[#9CA3AF] mb-3">
+                    <span class="text-[#FACC15] font-medium">{category}</span>
+                    <span>{formatDate(post.date)}</span>
+                  </div>
+
+                  <h2
+                    class="font-grotesk font-semibold text-xl text-white group-hover:text-[#FACC15] transition-colors mb-3"
+                    set:html={post.title.rendered}
+                  />
+
+                  <div class="text-sm text-[#A1A1AA] line-clamp-3 leading-relaxed" set:html={post.excerpt.rendered} />
+                </div>
+              </div>
+
+              <div class="px-6 sm:px-7 pb-6 pt-4 border-t border-white/[0.07] flex items-center justify-between text-xs font-medium text-white">
+                <span>Read full article</span>
+                <span class="text-[#FACC15] group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <script>
+    const bindBlogFilters = () => {
+      const container = document.getElementById('blogFilters');
+      if (!container || container.dataset.bound === 'true') return;
+      container.dataset.bound = 'true';
+
+      const btns = container.querySelectorAll('.blog-filter-btn');
+      const cards = document.querySelectorAll<HTMLElement>('.blog-card');
+
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-cat');
+
+          btns.forEach((b) => {
+            b.classList.remove('bg-[#FACC15]', 'text-[#08080A]', 'font-semibold');
+            b.classList.add('border', 'border-white/12', 'bg-[#121215]', 'text-[#A1A1AA]');
+          });
+
+          btn.classList.add('bg-[#FACC15]', 'text-[#08080A]', 'font-semibold');
+          btn.classList.remove('border', 'border-white/12', 'bg-[#121215]', 'text-[#A1A1AA]');
+
+          cards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            card.style.display = selected === 'All' || cat === selected ? 'flex' : 'none';
+          });
+        });
+      });
+    };
+
+    bindBlogFilters();
+    document.addEventListener('astro:page-load', bindBlogFilters);
+  </script>
+</Layout>
