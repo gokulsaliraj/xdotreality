@@ -32,24 +32,42 @@ const categories = [
       </p>
     </div>
 
-    <!-- Category Filter Pills -->
-    <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-8" id="blogFilters">
-      {
-        categories.map((cat, idx) => (
-          <button
-            type="button"
-            data-cat={cat}
-            class:list={[
-              'blog-filter-btn shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer',
-              idx === 0
-                ? 'bg-[#FACC15] text-[#08080A] font-semibold'
-                : 'border border-white/12 bg-[#121215] text-[#A1A1AA] hover:text-white',
-            ]}
-          >
-            {cat}
-          </button>
-        ))
-      }
+    <!-- Modern Responsive Category Filter Bar -->
+    <div class="relative -mx-4 px-4 sm:mx-0 sm:px-0 mb-8 sm:mb-10">
+      <div
+        id="blogFilters"
+        role="tablist"
+        aria-label="Filter articles by category"
+        class="no-scrollbar flex items-center gap-2 sm:gap-2.5 overflow-x-auto sm:flex-wrap py-1 pr-8 sm:pr-0 scroll-smooth"
+      >
+        {
+          categories.map((cat, idx) => {
+            const isActive = idx === 0;
+            return (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={isActive ? 'true' : 'false'}
+                data-cat={cat}
+                class:list={[
+                  'blog-filter-btn shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer select-none border',
+                  isActive
+                    ? 'bg-[#FACC15] text-[#08080A] border-[#FACC15] font-semibold shadow-[0_0_20px_rgba(250,204,21,0.22)]'
+                    : 'bg-[#121215]/90 text-[#A1A1AA] border-white/10 hover:border-white/25 hover:bg-[#18181C] hover:text-white',
+                ]}
+              >
+                {cat}
+              </button>
+            );
+          })
+        }
+      </div>
+
+      <!-- Mobile-only right edge fade hint -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#08080A] to-transparent sm:hidden"
+      />
     </div>
 
     <!-- Posts Bento Grid -->
@@ -105,26 +123,56 @@ const categories = [
     </div>
   </section>
 
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+
   <script>
     const bindBlogFilters = () => {
       const container = document.getElementById('blogFilters');
       if (!container || container.dataset.bound === 'true') return;
       container.dataset.bound = 'true';
 
-      const btns = container.querySelectorAll('.blog-filter-btn');
+      const btns = container.querySelectorAll<HTMLButtonElement>('.blog-filter-btn');
       const cards = document.querySelectorAll<HTMLElement>('.blog-card');
+
+      const activeBtnClasses = [
+        'bg-[#FACC15]',
+        'text-[#08080A]',
+        'border-[#FACC15]',
+        'font-semibold',
+        'shadow-[0_0_20px_rgba(250,204,21,0.22)]',
+      ];
+      const inactiveBtnClasses = [
+        'bg-[#121215]/90',
+        'text-[#A1A1AA]',
+        'border-white/10',
+        'hover:border-white/25',
+        'hover:bg-[#18181C]',
+        'hover:text-white',
+      ];
 
       btns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const selected = btn.getAttribute('data-cat');
 
           btns.forEach((b) => {
-            b.classList.remove('bg-[#FACC15]', 'text-[#08080A]', 'font-semibold');
-            b.classList.add('border', 'border-white/12', 'bg-[#121215]', 'text-[#A1A1AA]');
+            b.setAttribute('aria-selected', 'false');
+            b.classList.remove(...activeBtnClasses);
+            b.classList.add(...inactiveBtnClasses);
           });
 
-          btn.classList.add('bg-[#FACC15]', 'text-[#08080A]', 'font-semibold');
-          btn.classList.remove('border', 'border-white/12', 'bg-[#121215]', 'text-[#A1A1AA]');
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.remove(...inactiveBtnClasses);
+          btn.classList.add(...activeBtnClasses);
+
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
 
           cards.forEach((card) => {
             const cat = card.getAttribute('data-category');

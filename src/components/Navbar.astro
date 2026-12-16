@@ -11,19 +11,25 @@ const navLinks = [
 ];
 ---
 
-<header class="fixed top-0 inset-x-0 z-50 bg-[#08080A]/85 backdrop-blur-xl border-b border-white/[0.06]">
-  <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3">
+<header id="siteHeader" class="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 transition-all duration-300 pointer-events-none">
+  <div
+    id="navPill"
+    class="pointer-events-auto max-w-[1120px] mx-auto h-14 sm:h-[64px] px-3.5 sm:px-5 rounded-full bg-[#0E0E12]/80 backdrop-blur-2xl border border-white/[0.08] shadow-[0_12px_40px_-10px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.08)] flex items-center justify-between gap-3 transition-all duration-300"
+  >
     <!-- Brand Logo -->
-    <a href="/" class="flex items-center shrink-0 group">
+    <a href="/" class="flex items-center shrink-0 pl-1.5 group focus:outline-none">
       <img
         src="/media/xdotrealitynav.avif"
         alt="xdot reality"
-        class="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+        class="h-7 sm:h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
       />
     </a>
 
-    <!-- Desktop Navigation -->
-    <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium">
+    <!-- Desktop Segmented Navigation Pill -->
+    <nav
+      aria-label="Primary Navigation"
+      class="hidden md:flex items-center gap-1 p-1 rounded-full bg-white/[0.03] border border-white/[0.05]"
+    >
       {
         navLinks.map((link) => {
           const isActive =
@@ -35,37 +41,57 @@ const navLinks = [
             <a
               href={link.href}
               class:list={[
-                'transition-colors',
-                isActive ? 'text-[#FACC15]' : 'text-[#A1A1AA] hover:text-white',
+                'relative px-4 py-1.5 rounded-full text-[13px] font-medium tracking-wide transition-all duration-200 flex items-center gap-2',
+                isActive
+                  ? 'bg-white/[0.09] text-[#FACC15] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)]'
+                  : 'text-[#A1A1AA] hover:text-white hover:bg-white/[0.04]',
               ]}
             >
-              {link.label}
+              {isActive && (
+                <span class="w-1.5 h-1.5 rounded-full bg-[#FACC15] shadow-[0_0_8px_#FACC15]" />
+              )}
+              <span>{link.label}</span>
             </a>
           );
         })
       }
     </nav>
 
-    <!-- Right Pill Actions -->
+    <!-- Right Actions -->
     <div class="flex items-center gap-2">
       <button
         type="button"
-        data-open-brief
-        class="rounded-full bg-[#FACC15] hover:bg-[#fde047] text-[#08080A] text-xs sm:text-sm font-semibold px-4 sm:px-5 h-9 sm:h-10 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+        data-nav-brief
+        class="group relative rounded-full bg-[#FACC15] hover:bg-[#fde047] text-[#08080A] text-xs sm:text-[13px] font-semibold px-4 sm:px-5 h-9 sm:h-10 inline-flex items-center gap-1.5 shadow-[0_0_24px_-4px_rgba(250,204,21,0.45)] hover:shadow-[0_0_30px_-2px_rgba(250,204,21,0.65)] transition-all duration-200 cursor-pointer active:scale-[0.98]"
       >
         <span>Start a project</span>
+        <svg
+          class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
       </button>
 
-      <!-- Mobile Drawer Button -->
+      <!-- Mobile Animated Drawer Button -->
       <button
         id="mobileMenuBtn"
         type="button"
         aria-expanded="false"
         aria-controls="mobileDrawer"
         aria-label="Toggle Menu"
-        class="md:hidden w-9 h-9 rounded-full border border-white/15 bg-white/[0.04] text-white flex items-center justify-center text-sm"
+        class="md:hidden w-9 h-9 rounded-full border border-white/10 bg-white/[0.05] hover:bg-white/10 text-white flex flex-col items-center justify-center gap-1.5 transition-colors cursor-pointer"
       >
-        ☰
+        <span id="barTop" class="w-4 h-[1.5px] bg-white rounded-full transition-all duration-300 origin-center"></span>
+        <span id="barBot" class="w-4 h-[1.5px] bg-white rounded-full transition-all duration-300 origin-center"></span>
       </button>
     </div>
   </div>
@@ -74,11 +100,14 @@ const navLinks = [
 <!-- Full-Screen Mobile Navigation Sheet -->
 <div
   id="mobileDrawer"
-  class="fixed inset-0 z-40 bg-[#08080A]/98 backdrop-blur-xl pt-24 px-6 pb-8 hidden flex-col justify-between md:hidden"
+  class="fixed inset-0 z-40 bg-[#08080A]/96 backdrop-blur-2xl pt-24 px-6 pb-8 hidden flex-col justify-between md:hidden"
 >
-  <div class="flex flex-col gap-5">
+  <div class="flex flex-col gap-2">
+    <span class="font-mono-label text-[11px] uppercase tracking-widest text-[#71717A] mb-2 px-2">
+      Navigation
+    </span>
     {
-      navLinks.map((link) => {
+      navLinks.map((link, idx) => {
         const isActive =
           link.href === '/'
             ? currentPath === '/'
@@ -88,24 +117,27 @@ const navLinks = [
           <a
             href={link.href}
             class:list={[
-              'mobile-link font-grotesk font-semibold text-2xl transition-colors',
-              isActive ? 'text-[#FACC15]' : 'text-white hover:text-[#FACC15]',
+              'mobile-link flex items-center justify-between px-4 py-3.5 rounded-2xl border transition-all',
+              isActive
+                ? 'bg-[#FACC15]/10 border-[#FACC15]/30 text-[#FACC15]'
+                : 'border-transparent hover:bg-white/[0.04] text-white',
             ]}
           >
-            {link.label}
+            <span class="font-grotesk font-semibold text-2xl">{link.label}</span>
+            <span class="font-mono text-xs text-[#71717A]">0{idx + 1}</span>
           </a>
         );
       })
     }
   </div>
 
-  <div class="space-y-3">
+  <div class="space-y-3 pt-6 border-t border-white/[0.08]">
     <button
       type="button"
-      data-open-brief
-      class="mobile-link w-full rounded-full bg-[#FACC15] text-[#08080A] font-semibold text-sm py-3.5 text-center cursor-pointer"
+      data-nav-brief
+      class="mobile-link w-full rounded-full bg-[#FACC15] text-[#08080A] font-semibold text-sm py-3.5 text-center shadow-[0_0_24px_-4px_rgba(250,204,21,0.4)] cursor-pointer"
     >
-      Start your project
+      Start your project →
     </button>
     <p class="text-center text-xs text-[#9CA3AF]">
       Web, AR &amp; Security Studio • Pala, Kottayam
@@ -113,7 +145,7 @@ const navLinks = [
   </div>
 </div>
 
-<!-- GLOBAL PROJECT BRIEF POP-UP MODAL (AJAX) -->
+<!-- SINGLE GLOBAL PROJECT BRIEF POP-UP MODAL (Web3Forms AJAX) -->
 <div
   id="navBriefModal"
   class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto"
@@ -157,7 +189,7 @@ const navLinks = [
             id="nav-brief-name"
             name="name"
             required
-            placeholder="e.g. Rahul Nair"
+            placeholder="e.g. John Doe"
             class="w-full rounded-xl border border-white/10 bg-[#18181C] px-4 py-3 text-sm text-white placeholder-[#71717A] focus:border-[#FACC15] focus:outline-none"
           />
         </div>
@@ -228,7 +260,11 @@ const navLinks = [
 
 <script is:inline>
   function initNavbarAndModal() {
+    const header = document.getElementById('siteHeader');
+    const navPill = document.getElementById('navPill');
     const menuBtn = document.getElementById('mobileMenuBtn');
+    const barTop = document.getElementById('barTop');
+    const barBot = document.getElementById('barBot');
     const drawer = document.getElementById('mobileDrawer');
     const modal = document.getElementById('navBriefModal');
     const closeModalBtn = document.getElementById('closeNavBriefModal');
@@ -244,8 +280,12 @@ const navLinks = [
       drawer.classList.toggle('hidden', !state);
       drawer.classList.toggle('flex', state);
       menuBtn.setAttribute('aria-expanded', String(state));
-      menuBtn.textContent = state ? '✕' : '☰';
       document.body.style.overflow = state ? 'hidden' : '';
+
+      if (barTop && barBot) {
+        barTop.style.transform = state ? 'translateY(3.75px) rotate(45deg)' : '';
+        barBot.style.transform = state ? 'translateY(-3.75px) rotate(-45deg)' : '';
+      }
     }
 
     function openModal() {
@@ -273,21 +313,45 @@ const navLinks = [
       el.onclick = () => toggleDrawer(false);
     });
 
-    document.querySelectorAll('[data-open-brief]').forEach((btn) => {
+    document.querySelectorAll('[data-nav-brief], [data-open-brief]').forEach((btn) => {
       btn.onclick = (e) => {
         e.preventDefault();
+        e.stopImmediatePropagation();
         openModal();
       };
     });
 
-    if (closeModalBtn) {
-      closeModalBtn.onclick = closeModal;
-    }
+    if (closeModalBtn) closeModalBtn.onclick = closeModal;
 
     if (modal) {
       modal.onclick = (e) => {
         if (e.target === modal) closeModal();
       };
+    }
+
+    // Scroll depth styling
+    if (!window.__xdotScrollBound) {
+      window.__xdotScrollBound = true;
+      window.addEventListener(
+        'scroll',
+        () => {
+          const h = document.getElementById('siteHeader');
+          const p = document.getElementById('navPill');
+          if (!h || !p) return;
+          if (window.scrollY > 24) {
+            h.classList.remove('pt-3', 'sm:pt-4');
+            h.classList.add('pt-2', 'sm:pt-2.5');
+            p.classList.add('bg-[#08080A]/95', 'border-white/[0.12]');
+            p.classList.remove('bg-[#0E0E12]/80', 'border-white/[0.08]');
+          } else {
+            h.classList.add('pt-3', 'sm:pt-4');
+            h.classList.remove('pt-2', 'sm:pt-2.5');
+            p.classList.remove('bg-[#08080A]/95', 'border-white/[0.12]');
+            p.classList.add('bg-[#0E0E12]/80', 'border-white/[0.08]');
+          }
+        },
+        { passive: true }
+      );
     }
 
     if (!window.__xdotKeyBound) {
