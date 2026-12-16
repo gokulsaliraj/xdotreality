@@ -8,6 +8,46 @@ const FETCH_HEADERS = {
   'User-Agent': 'Mozilla/5.0 (compatible; AstroBuild/1.0; +https://xdotreality.com)',
 };
 
+export function decodeEntities(str = '') {
+  return String(str)
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;/g, "'")
+    .replace(/&#8211;/g, '–')
+    .replace(/&#8212;/g, '—')
+    .replace(/&#8216;/g, '‘')
+    .replace(/&#8217;/g, '’')
+    .replace(/&#8220;/g, '“')
+    .replace(/&#8221;/g, '”');
+}
+
+function normalizePost(post) {
+  if (!post) return post;
+  return {
+    ...post,
+    title: post.title
+      ? { ...post.title, rendered: decodeEntities(post.title.rendered) }
+      : post.title,
+    _embedded: post._embedded
+      ? {
+          ...post._embedded,
+          'wp:term': Array.isArray(post._embedded['wp:term'])
+            ? post._embedded['wp:term'].map((group) =>
+                Array.isArray(group)
+                  ? group.map((term) => ({
+                      ...term,
+                      name: decodeEntities(term.name),
+                    }))
+                  : group
+              )
+            : post._embedded['wp:term'],
+        }
+      : post._embedded,
+  };
+}
+
 const FALLBACK_POSTS = [
   {
     id: 1,
@@ -75,7 +115,9 @@ export async function getPosts(limit = 10) {
     }
     const data = await res.json();
     console.log(`[WP API] Fetched ${Array.isArray(data) ? data.length : 0} posts from WordPress.`);
-    return Array.isArray(data) && data.length > 0 ? data : FALLBACK_POSTS.slice(0, limit);
+    return Array.isArray(data) && data.length > 0
+      ? data.map(normalizePost)
+      : FALLBACK_POSTS.slice(0, limit);
   } catch (err) {
     console.error(`[WP API] getPosts network error:`, err);
     return FALLBACK_POSTS.slice(0, limit);
@@ -91,7 +133,7 @@ export async function getPostBySlug(slug) {
       return FALLBACK_POSTS.find((p) => p.slug === slug) || null;
     }
     const data = await res.json();
-    return data[0] || FALLBACK_POSTS.find((p) => p.slug === slug) || null;
+    return data[0] ? normalizePost(data[0]) : FALLBACK_POSTS.find((p) => p.slug === slug) || null;
   } catch (err) {
     console.error(`[WP API] getPostBySlug("${slug}") network error:`, err);
     return FALLBACK_POSTS.find((p) => p.slug === slug) || null;
@@ -107,7 +149,7 @@ export async function getPageBySlug(slug) {
       return null;
     }
     const data = await res.json();
-    return data[0] || null;
+    return data[0] ? normalizePost(data[0]) : null;
   } catch (err) {
     console.error(`[WP API] getPageBySlug("${slug}") network error:`, err);
     return null;
