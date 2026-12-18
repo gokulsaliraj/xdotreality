@@ -1,125 +1,494 @@
+
 ---
-// src/pages/services.astro
 import Layout from '../layouts/Layout.astro';
 
 const services = [
   {
     num: '01',
+    id: 'web-development',
+    category: 'WEB ENGINEERING',
+    badge: 'Web Development',
     title: 'Brand Websites & Landing Pages',
-    badge: 'Web Engineering',
-    desc: 'Custom marketing websites, SaaS portals, and high-converting campaign landing pages engineered with Astro, React, WordPress, and GSAP animations.',
+    headline: 'Websites engineered to turn visitors into customers.',
+    desc: 'We design and develop high-performance websites that communicate your brand, build trust, and generate enquiries. From business websites and startup platforms to conversion-focused landing pages, every experience is built around your business objectives.',
+    benefits: [
+      'Establish a professional digital identity for your brand.',
+      'Improve Google visibility with technical and local SEO.',
+      'Convert visitors into enquiries, bookings, and customers.',
+      'Deliver seamless experiences across mobile, tablet, and desktop.',
+    ],
     deliverables: [
-      'Responsive UI/UX Design',
-      '99+ Lighthouse Performance',
-      'Local SEO & Schema Setup',
-      'Headless CMS Integration',
+      'Custom UI/UX Design & Development',
+      'Astro & React Website Engineering',
+      'WordPress & Headless CMS Integration',
+      'GSAP Animations & Interactive Experiences',
+      'Responsive Mobile-First Development',
+      'Technical SEO & Schema Markup',
+      'Google Analytics & Search Console Setup',
+      'Performance Optimization & Deployment',
+    ],
+    technologies: ['Astro', 'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'WordPress', 'GSAP'],
+    useCases: [
+      'Corporate & Business Websites',
+      'Startup & SaaS Websites',
+      'Portfolio & Personal Branding',
+      'Campaign & Lead Generation Pages',
+      'Custom Wedding Websites',
+      'Educational & Institutional Websites',
+    ],
+    process: [
+      'Discovery & Strategy',
+      'UI/UX Design & Wireframing',
+      'Development & Integration',
+      'Testing & Performance Optimization',
+      'Launch & Ongoing Support',
+    ],
+    faqs: [
+      {
+        q: 'How much does website development cost in Kerala?',
+        a: 'Website development costs depend on the number of pages, design requirements, functionality, integrations, and CMS requirements. Contact us for a project-specific quotation.'
+      },
+      {
+        q: 'Do you develop WordPress websites?',
+        a: 'Yes. We develop custom WordPress websites, business websites, and Headless WordPress solutions with modern frontend technologies.'
+      },
+      {
+        q: 'Will my website be optimized for Google?',
+        a: 'We implement technical SEO foundations, mobile responsiveness, metadata, semantic HTML, sitemap configuration, and structured data where appropriate.'
+      },
+      {
+        q: 'Can you redesign my existing website?',
+        a: 'Yes. We can redesign existing websites, improve their performance, modernize the user experience, and migrate content where required.'
+      },
     ],
   },
   {
     num: '02',
+    id: 'snapchat-ar',
+    category: 'SOCIAL AUGMENTED REALITY',
+    badge: 'Custom AR Lenses',
     title: 'Custom Snapchat Lenses & WebAR',
-    badge: 'Social AR',
-    desc: 'Bespoke face filters, 3D product try-ons, festival lenses, and browser WebAR experiences crafted in Lens Studio for organic brand discovery.',
+    headline: 'Transform your brand into an interactive AR experience.',
+    desc: 'We create custom augmented reality experiences that bring brands, products, and campaigns into the camera. From face filters and 3D product try-ons to festival experiences and interactive mini-games, our AR solutions are designed to encourage participation and sharing.',
+    benefits: [
+      'Create memorable and interactive brand experiences.',
+      'Encourage organic audience participation and sharing.',
+      'Showcase products through immersive virtual experiences.',
+      'Connect offline marketing campaigns with digital AR experiences.',
+    ],
     deliverables: [
-      '3D Face & Hand Tracking',
+      'Custom Snapchat Face Filters',
+      '3D Face & Hand Tracking Experiences',
+      'Virtual Product Try-On Experiences',
       'Interactive AR Mini-Games',
-      'Snap WebAR Browser Links',
-      'Custom QR Launch Triggers',
+      'Festival & Cultural AR Campaigns',
+      'Snap WebAR Browser Experiences',
+      'Custom QR Codes & Launch Triggers',
+      'AR Campaign Creative & Optimization',
+    ],
+    technologies: ['Lens Studio', 'Snap Camera Kit', 'Snap WebAR', 'Blender', '3D Assets', 'JavaScript'],
+    useCases: [
+      'Fashion & Beauty Virtual Try-Ons',
+      'Jewellery & Retail Experiences',
+      'Festival & Cultural Campaigns',
+      'Brand Activations & Promotions',
+      'Entertainment & Fan Engagement',
+      'Interactive Product Marketing',
+    ],
+    process: [
+      'Campaign Concept & Planning',
+      'AR Experience Design',
+      '3D Asset Creation & Development',
+      'Device Testing & Optimization',
+      'Publishing & Campaign Delivery',
+    ],
+    faqs: [
+      {
+        q: 'What are custom Snapchat AR lenses?',
+        a: 'Custom Snapchat lenses are interactive camera experiences created for brands, creators, and campaigns. They can include face filters, 3D objects, animations, games, and virtual try-ons.'
+      },
+      {
+        q: 'Can you create AR filters for festivals and events?',
+        a: 'Yes. We develop custom AR experiences for Onam, Vishu, Christmas, product launches, weddings, cultural events, and brand campaigns.'
+      },
+      {
+        q: 'Can users open AR lenses using QR codes?',
+        a: 'Yes. We can provide campaign QR codes and supported Snap links that allow users to launch the published lens.'
+      },
+      {
+        q: 'Do you create browser-based WebAR experiences?',
+        a: 'Yes. We can develop browser-based AR experiences where supported, reducing the need for users to install a dedicated application.'
+      },
     ],
   },
   {
     num: '03',
+    id: 'youtube-effects',
+    category: 'CREATOR TECHNOLOGY',
+    badge: 'YouTube Effects',
     title: 'YouTube Effect Maker Campaigns',
-    badge: 'Shorts AR',
-    desc: 'High-retention interactive filters, ranking challenges, and audio-reactive effects built specifically for YouTube Shorts creators and brand drops.',
+    headline: 'Make your Shorts more interactive, memorable, and shareable.',
+    desc: 'We develop interactive camera effects and creative experiences for YouTube Shorts using YouTube Effect Maker. From ranking challenges and interactive games to visual effects and audio-reactive experiences, we help creators and brands build engaging short-form campaigns.',
+    benefits: [
+      'Create interactive experiences for YouTube Shorts.',
+      'Increase audience participation through creative challenges.',
+      'Give creators unique branded content experiences.',
+      'Build recognizable visual identities for digital campaigns.',
+    ],
     deliverables: [
-      'Visual Scripting Logic',
-      'Custom Shaders & Audio FX',
-      'Creator Challenge Mechanics',
-      'Multi-Device Optimization',
+      'Custom YouTube Shorts Effects',
+      'Interactive Ranking & Challenge Games',
+      'Visual Scripting & Interactive Logic',
+      'Custom 2D & 3D Visual Effects',
+      'Audio-Reactive Experiences',
+      'Creator & Brand Campaign Concepts',
+      'Effect Testing & Optimization',
+      'Campaign-Ready Creative Assets',
+    ],
+    technologies: ['YouTube Effect Maker', 'Visual Scripting', '3D Assets', 'Shaders', 'Animation', 'Audio FX'],
+    useCases: [
+      'Creator & Influencer Campaigns',
+      'Movie & Entertainment Promotions',
+      'Brand Awareness Challenges',
+      'Interactive Ranking Games',
+      'Music & Audio-Based Campaigns',
+      'Product Launch Activations',
+    ],
+    process: [
+      'Creative Concept Development',
+      'Interaction & Experience Design',
+      'Effect Development',
+      'Testing & Device Optimization',
+      'Publishing & Campaign Handover',
+    ],
+    faqs: [
+      {
+        q: 'What is YouTube Effect Maker?',
+        a: 'YouTube Effect Maker is a platform for creating interactive camera effects and experiences for YouTube Shorts.'
+      },
+      {
+        q: 'Can you create interactive ranking games?',
+        a: 'Yes. We can create interactive challenges, random selections, ranking experiences, and other custom gameplay concepts depending on platform capabilities.'
+      },
+      {
+        q: 'Can businesses use YouTube effects for marketing?',
+        a: 'Yes. Businesses and creators can use interactive effects for product promotions, creator campaigns, audience engagement, and brand activations.'
+      },
+      {
+        q: 'Are YouTube effects available on every device?',
+        a: 'Compatibility depends on the effect features and YouTube platform support. We test experiences across supported devices before delivery.'
+      },
     ],
   },
   {
     num: '04',
+    id: 'cyber-security',
+    category: 'WEB SECURITY & AWARENESS',
+    badge: 'Cyber Security',
     title: 'Website Security & Cyber Awareness',
-    badge: 'Security & Training',
-    desc: 'Proactive vulnerability audits, Cloudflare WAF hardening, and practical cyber awareness programs for businesses, schools, and teams in Kerala.',
+    headline: 'Protect your digital presence. Empower your people.',
+    desc: 'We help businesses and institutions strengthen their digital security through practical website audits, WordPress hardening, server-level security configurations, and hands-on cyber awareness programs. Our focus is on identifying common risks and implementing practical protective measures.',
+    benefits: [
+      'Identify website vulnerabilities and common security gaps.',
+      'Reduce risks from malware and unauthorized access.',
+      'Strengthen WordPress and hosting configurations.',
+      'Improve employee and student awareness of online threats.',
+    ],
     deliverables: [
-      'Cloudflare WAF, SSL & DNS',
-      'Malware & Vulnerability Audits',
-      'Phishing & UPI Scam Defense',
-      'On-site & Online Workshops',
+      'Website Security & Vulnerability Audits',
+      'WordPress Security Hardening',
+      'Malware Detection & Cleanup',
+      'Cloudflare WAF Configuration',
+      'SSL, DNS & Security Configuration',
+      'Backup & Recovery Planning',
+      'Phishing & Social Engineering Awareness',
+      'UPI Scam & Digital Safety Workshops',
+    ],
+    technologies: ['Wordfence', 'Cloudflare', 'SSL/TLS', 'DNS', 'WordPress', 'Security Monitoring', 'Backup Systems'],
+    useCases: [
+      'Business Website Security',
+      'WordPress Website Protection',
+      'Small Business Cyber Hygiene',
+      'School & College Awareness Programs',
+      'Employee Security Training',
+      'Website Incident Recovery',
+    ],
+    process: [
+      'Initial Security Assessment',
+      'Risk Identification & Reporting',
+      'Security Hardening & Remediation',
+      'Testing & Verification',
+      'Recommendations & Ongoing Care',
+    ],
+    faqs: [
+      {
+        q: 'Why does my business website need a security audit?',
+        a: 'Security audits help identify outdated software, weak configurations, exposed services, malware indicators, and other potential weaknesses before they become larger problems.'
+      },
+      {
+        q: 'Can you clean a hacked WordPress website?',
+        a: 'Yes. We provide WordPress malware investigation and cleanup, compromised file inspection, security hardening, and recovery assistance depending on the incident.'
+      },
+      {
+        q: 'Do you provide Cloudflare security configuration?',
+        a: 'Yes. We can configure DNS, SSL settings, firewall rules, and available Cloudflare security protections based on your website and hosting environment.'
+      },
+      {
+        q: 'Do you conduct cyber awareness sessions in schools and colleges?',
+        a: 'Yes. We conduct practical awareness sessions covering phishing, UPI scams, password security, two-factor authentication, social engineering, and digital privacy.'
+      },
     ],
   },
 ];
+
+const contactUrl = '/#start-project';
 ---
 
 <Layout
-  title="Services — xdot reality | Web, AR & Cyber Security in Pala, Kottayam"
-  description="Explore brand websites, custom Snapchat lenses, YouTube Shorts effects, website security audits, and cyber awareness programs from xdot reality in Pala, Kottayam."
+  title="Our Services — Web Development, AR & Cyber Security | xdot reality"
+  description="Explore professional website development in Kerala, custom Snapchat AR lens development, YouTube Shorts effects, website security audits, and cyber awareness programs by xdot reality, Pala, Kottayam."
 >
-  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 sm:pt-14 sm:pb-28">
-    <div class="max-w-3xl mb-12 sm:mb-14">
-      <span class="hero-reveal font-mono-label text-[11px] uppercase text-[#FACC15] block mb-3">
-        CAPABILITIES &amp; SERVICES • PALA, KOTTAYAM
+  <!-- HERO -->
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14 sm:pt-24 sm:pb-20">
+    <div class="max-w-3xl">
+      <span class="font-mono-label text-[11px] uppercase tracking-widest text-[#FACC15] block mb-4">
+        WHAT WE DO / PALA, KOTTAYAM, KERALA
       </span>
-      <h1 class="hero-reveal font-grotesk font-bold text-3xl sm:text-5xl lg:text-[56px] leading-[1.08] tracking-tight text-white mb-5">
-        Full-stack web, custom AR, and{' '}
-        <span class="text-[#FACC15]">web security</span> under one roof.
+
+      <h1 class="font-grotesk font-bold text-4xl sm:text-6xl lg:text-[68px] leading-[1.04] tracking-tight text-white mb-7">
+        Technology that builds brands.
+        <span class="text-[#FACC15]">Experiences that move people.</span>
       </h1>
-      <p class="hero-reveal text-base sm:text-lg text-[#A1A1AA] leading-relaxed">
-        From sub-second brand websites and viral camera filters to website hardening and cyber awareness sessions, every deliverable is built to drive measurable growth.
+
+      <p class="text-base sm:text-lg text-[#A1A1AA] leading-relaxed max-w-2xl mb-8">
+        Xdot Reality is a web development, augmented reality, and cyber security studio based in Pala, Kottayam, Kerala. We build digital experiences that help businesses grow, connect, and stay protected.
       </p>
+
+      <div class="flex flex-wrap gap-3">
+        <a href={contactUrl} class="rounded-full bg-[#FACC15] hover:bg-[#fde047] text-black text-sm font-semibold px-7 py-3.5 transition-colors">
+          Start a Project →
+        </a>
+        <a href="https://wa.me/918281642394" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/20 hover:border-[#FACC15] text-white text-sm px-7 py-3.5 transition-colors">
+          WhatsApp Us ↗
+        </a>
+      </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      {
-        services.map((s) => (
-          <div class="bento-card bg-[#121215] p-6 sm:p-8 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-5">
-                <span class="font-mono-label text-xs text-[#FACC15]">
-                  {s.num} / {s.badge.toUpperCase()}
-                </span>
-                <span class="rounded-full bg-white/[0.06] border border-white/10 px-3 py-1 text-[11px] font-medium text-[#D4D4D8]">
-                  {s.badge}
-                </span>
-              </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-14">
+      {[
+        ['01', 'Web Development'],
+        ['02', 'Social AR'],
+        ['03', 'YouTube Effects'],
+        ['04', 'Cyber Security'],
+      ].map(([number, label]) => (
+        <a href={`#${services[Number(number) - 1].id}`} class="border border-white/10 bg-[#121215] rounded-xl p-4 hover:border-[#FACC15]/50 transition-colors">
+          <span class="block text-xs font-mono-label text-[#FACC15] mb-2">{number}</span>
+          <span class="text-sm text-white font-medium">{label}</span>
+        </a>
+      ))}
+    </div>
+  </section>
 
-              <h2 class="font-grotesk font-semibold text-xl text-white mb-2.5">{s.title}</h2>
-              <p class="text-sm text-[#A1A1AA] leading-relaxed mb-6">{s.desc}</p>
-            </div>
+  <!-- SERVICES -->
+  {services.map((s, index) => (
+    <section id={s.id} class:list={[
+      'scroll-mt-24 border-t border-white/[0.07]',
+      index % 2 === 0 ? 'bg-[#0B0B0D]' : 'bg-[#101013]'
+    ]}>
+      <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
 
-            <div>
-              <div class="pt-5 border-t border-white/[0.07] grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6">
-                {s.deliverables.map((item) => (
-                  <div class="flex items-center gap-2 text-xs sm:text-sm text-[#D4D4D8]">
-                    <span class="text-[#FACC15]">✓</span>
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
+        <!-- Service heading -->
+        <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-10 lg:gap-16 mb-14">
+          <div>
+            <span class="font-mono-label text-xs text-[#FACC15] tracking-widest">
+              {s.num} / {s.category}
+            </span>
 
-              <div class="flex flex-wrap items-center gap-3">
-                <a
-                  href="/#start-project"
-                  class="rounded-full bg-[#FACC15] hover:bg-[#fde047] text-[#08080A] text-xs font-semibold px-5 py-2.5 transition-colors"
-                >
-                  Request this service →
-                </a>
-                <a
-                  href="https://wa.me/918281642394"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="rounded-full border border-white/15 hover:border-[#FACC15] text-white text-xs font-medium px-4 py-2.5 transition-colors"
-                >
-                  WhatsApp ↗
-                </a>
-              </div>
+            <h2 class="font-grotesk font-bold text-3xl sm:text-5xl leading-tight tracking-tight text-white mt-5 mb-5">
+              {s.title}
+            </h2>
+
+            <h3 class="text-lg sm:text-xl font-medium text-[#FACC15] mb-5">
+              {s.headline}
+            </h3>
+
+            <p class="text-[#A1A1AA] text-sm sm:text-base leading-relaxed max-w-2xl">
+              {s.desc}
+            </p>
+          </div>
+
+          <div class="bg-[#17171B] border border-white/[0.08] rounded-2xl p-6 sm:p-8 flex flex-col justify-center">
+            <span class="font-mono-label text-[10px] uppercase text-[#FACC15] tracking-widest mb-5">
+              WHY IT MATTERS
+            </span>
+
+            <div class="space-y-4">
+              {s.benefits.map((benefit) => (
+                <div class="flex items-start gap-3">
+                  <span class="text-[#FACC15] text-base mt-0.5">✓</span>
+                  <p class="text-sm text-[#D4D4D8] leading-relaxed">{benefit}</p>
+                </div>
+              ))}
             </div>
           </div>
-        ))
-      }
+        </div>
+
+        <!-- Deliverables -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+          <div class="bg-[#151518] border border-white/[0.07] rounded-2xl p-6 sm:p-8">
+            <span class="font-mono-label text-[10px] uppercase text-[#FACC15] tracking-widest">
+              WHAT WE DELIVER
+            </span>
+            <h3 class="text-xl font-grotesk font-semibold text-white mt-3 mb-7">
+              Solutions built around your goals.
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-5">
+              {s.deliverables.map((item) => (
+                <div class="flex items-start gap-2.5">
+                  <span class="text-[#FACC15] text-sm">✦</span>
+                  <span class="text-sm text-[#D4D4D8] leading-relaxed">{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="bg-[#151518] border border-white/[0.07] rounded-2xl p-6 sm:p-8">
+            <span class="font-mono-label text-[10px] uppercase text-[#FACC15] tracking-widest">
+              WHO WE WORK WITH
+            </span>
+            <h3 class="text-xl font-grotesk font-semibold text-white mt-3 mb-7">
+              Designed for different industries.
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {s.useCases.map((item) => (
+                <div class="rounded-lg bg-white/[0.035] border border-white/[0.06] px-4 py-3 text-sm text-[#D4D4D8]">
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Process and technology -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+          <div>
+            <span class="font-mono-label text-[10px] uppercase text-[#FACC15] tracking-widest">
+              OUR APPROACH
+            </span>
+            <h3 class="text-xl font-grotesk font-semibold text-white mt-3 mb-6">
+              From idea to execution.
+            </h3>
+
+            <div class="space-y-0">
+              {s.process.map((step, i) => (
+                <div class="flex items-center gap-4 py-4 border-b border-white/[0.07]">
+                  <span class="font-mono-label text-sm text-[#FACC15]">
+                    0{i + 1}
+                  </span>
+                  <span class="text-sm text-white">{step}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="bg-[#151518] rounded-2xl border border-white/[0.07] p-6 sm:p-8">
+            <span class="font-mono-label text-[10px] uppercase text-[#FACC15] tracking-widest">
+              TOOLS & TECHNOLOGIES
+            </span>
+            <h3 class="text-xl font-grotesk font-semibold text-white mt-3 mb-6">
+              The technology behind the experience.
+            </h3>
+
+            <div class="flex flex-wrap gap-2">
+              {s.technologies.map((tech) => (
+                <span class="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs text-[#E4E4E7]">
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <p class="text-xs text-[#71717A] leading-relaxed mt-7">
+              Technology and implementation are selected according to project requirements, compatibility, and business objectives.
+            </p>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="rounded-2xl border border-[#FACC15]/20 bg-[#FACC15]/[0.045] p-6 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div>
+            <span class="text-[10px] font-mono-label uppercase tracking-widest text-[#FACC15]">
+              LET'S BUILD SOMETHING
+            </span>
+            <h3 class="text-xl sm:text-2xl font-grotesk font-semibold text-white mt-2 mb-2">
+              Have a project in mind?
+            </h3>
+            <p class="text-sm text-[#A1A1AA]">
+              Tell us what you need. Let's find the right solution.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href={contactUrl} class="rounded-full bg-[#FACC15] hover:bg-[#fde047] text-black text-xs font-semibold px-5 py-3 transition-colors">
+              Request this service →
+            </a>
+            <a href="https://wa.me/918281642394" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/20 hover:border-[#FACC15] text-white text-xs px-5 py-3 transition-colors">
+              WhatsApp ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- FAQs -->
+        <div class="mt-14 max-w-3xl">
+          <span class="font-mono-label text-[10px] uppercase tracking-widest text-[#FACC15]">
+            FREQUENTLY ASKED QUESTIONS
+          </span>
+          <h3 class="font-grotesk font-semibold text-2xl text-white mt-3 mb-7">
+            Questions about {s.badge.toLowerCase()}.
+          </h3>
+
+          <div class="space-y-3">
+            {s.faqs.map((faq) => (
+              <details class="group border border-white/[0.08] rounded-xl bg-[#151518] p-5">
+                <summary class="cursor-pointer list-none flex justify-between items-center gap-4 text-sm font-medium text-white">
+                  {faq.q}
+                  <span class="text-[#FACC15] text-lg group-open:rotate-45 transition-transform">+</span>
+                </summary>
+                <p class="text-sm text-[#A1A1AA] leading-relaxed mt-4 pr-6">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- FINAL CTA -->
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+    <div class="rounded-3xl bg-[#FACC15] p-8 sm:p-14 text-[#08080A]">
+      <span class="font-mono-label text-[10px] uppercase tracking-widest">
+        XDОT REALITY / PALA, KOTTAYAM
+      </span>
+
+      <h2 class="font-grotesk font-bold text-3xl sm:text-5xl tracking-tight leading-tight max-w-2xl mt-5 mb-5">
+        Your next digital project starts here.
+      </h2>
+
+      <p class="text-sm sm:text-base text-black/70 max-w-xl leading-relaxed mb-8">
+        Whether you need a high-performance website, an interactive AR campaign, or stronger website security, let's build something that makes a difference.
+      </p>
+
+      <div class="flex flex-wrap gap-3">
+        <a href={contactUrl} class="rounded-full bg-[#08080A] text-white px-7 py-3.5 text-sm font-semibold hover:bg-black/80 transition-colors">
+          Start a Project →
+        </a>
+        <a href="https://wa.me/918281642394" target="_blank" rel="noopener noreferrer" class="rounded-full border border-black/25 px-7 py-3.5 text-sm font-semibold hover:bg-black/5 transition-colors">
+          WhatsApp Us ↗
+        </a>
+      </div>
     </div>
   </section>
 </Layout>

@@ -2,9 +2,16 @@
 // src/components/Navbar.astro
 const currentPath = Astro.url.pathname;
 
+const serviceLinks = [
+  { label: 'Website Development Kerala', href: '/services/website-development-kerala', desc: 'Astro, React & Headless WordPress' },
+  { label: 'Snapchat AR Lenses', href: '/services/snapchat-ar-lenses', desc: 'Custom filters, 3D try-ons & games' },
+  { label: 'YouTube Effects', href: '/services/youtube-effects', desc: 'Effect Maker & Shorts filters' },
+  { label: 'Website Security', href: '/services/website-security', desc: 'Audits, hardening & malware cleanup' },
+];
+
 const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'Services', href: '/services' },
+  { label: 'Services', href: '/services', children: serviceLinks },
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
@@ -36,6 +43,67 @@ const navLinks = [
             link.href === '/'
               ? currentPath === '/'
               : !link.href.startsWith('/#') && currentPath.startsWith(link.href);
+
+          if (link.children) {
+            return (
+              <div class="relative group">
+                <a
+                  href={link.href}
+                  class:list={[
+                    'relative px-4 py-1.5 rounded-full text-[13px] font-medium tracking-wide transition-all duration-200 flex items-center gap-1.5',
+                    isActive
+                      ? 'bg-white/[0.09] text-[#FACC15] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)]'
+                      : 'text-[#A1A1AA] hover:text-white hover:bg-white/[0.04]',
+                  ]}
+                >
+                  {isActive && (
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#FACC15] shadow-[0_0_8px_#FACC15]" />
+                  )}
+                  <span>{link.label}</span>
+                  <svg
+                    class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 6L8 10L12 6"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+
+                <!-- Desktop Dropdown Menu -->
+                <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[300px] opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-200 z-50">
+                  <div class="rounded-2xl bg-[#121215]/95 backdrop-blur-2xl border border-white/[0.1] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.9)] p-2 space-y-1">
+                    {link.children.map((child) => {
+                      const isChildActive = currentPath.startsWith(child.href);
+                      return (
+                        <a
+                          href={child.href}
+                          class:list={[
+                            'block px-3.5 py-2.5 rounded-xl transition-colors',
+                            isChildActive
+                              ? 'bg-[#FACC15]/10 text-[#FACC15]'
+                              : 'hover:bg-white/[0.05] text-white',
+                          ]}
+                        >
+                          <div class="text-[13px] font-medium flex items-center justify-between">
+                            <span>{child.label}</span>
+                            <span class="text-[#FACC15] text-xs opacity-70">→</span>
+                          </div>
+                          <p class="text-[11px] text-[#9CA3AF] mt-0.5">{child.desc}</p>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            );
+          }
 
           return (
             <a
@@ -100,7 +168,7 @@ const navLinks = [
 <!-- Full-Screen Mobile Navigation Sheet -->
 <div
   id="mobileDrawer"
-  class="fixed inset-0 z-40 bg-[#08080A]/96 backdrop-blur-2xl pt-24 px-6 pb-8 hidden flex-col justify-between md:hidden"
+  class="fixed inset-0 z-40 bg-[#08080A]/96 backdrop-blur-2xl pt-24 px-6 pb-8 hidden flex-col justify-between md:hidden overflow-y-auto"
 >
   <div class="flex flex-col gap-2">
     <span class="font-mono-label text-[11px] uppercase tracking-widest text-[#71717A] mb-2 px-2">
@@ -112,6 +180,55 @@ const navLinks = [
           link.href === '/'
             ? currentPath === '/'
             : !link.href.startsWith('/#') && currentPath.startsWith(link.href);
+
+        if (link.children) {
+          return (
+            <details class="group rounded-2xl border border-transparent open:bg-white/[0.03] open:border-white/[0.08] transition-all">
+              <summary class:list={[
+                'list-none cursor-pointer flex items-center justify-between px-4 py-3.5 rounded-2xl',
+                isActive ? 'text-[#FACC15]' : 'text-white',
+              ]}>
+                <span class="font-grotesk font-semibold text-2xl">{link.label}</span>
+                <span class="flex items-center gap-3">
+                  <span class="font-mono text-xs text-[#71717A]">0{idx + 1}</span>
+                  <svg
+                    class="w-4 h-4 text-[#A1A1AA] transition-transform duration-200 group-open:rotate-180"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 6L8 10L12 6"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </summary>
+              <div class="px-3 pb-3 pt-1 flex flex-col gap-1">
+                {link.children.map((child) => {
+                  const isChildActive = currentPath.startsWith(child.href);
+                  return (
+                    <a
+                      href={child.href}
+                      class:list={[
+                        'mobile-link px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center justify-between',
+                        isChildActive
+                          ? 'bg-[#FACC15]/10 text-[#FACC15]'
+                          : 'text-[#D4D4D8] hover:bg-white/[0.05] hover:text-white',
+                      ]}
+                    >
+                      <span>{child.label}</span>
+                      <span class="text-[#FACC15] text-xs">→</span>
+                    </a>
+                  );
+                })}
+              </div>
+            </details>
+          );
+        }
 
         return (
           <a
@@ -260,8 +377,6 @@ const navLinks = [
 
 <script is:inline>
   function initNavbarAndModal() {
-    const header = document.getElementById('siteHeader');
-    const navPill = document.getElementById('navPill');
     const menuBtn = document.getElementById('mobileMenuBtn');
     const barTop = document.getElementById('barTop');
     const barBot = document.getElementById('barBot');

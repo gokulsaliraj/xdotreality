@@ -1,0 +1,673 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const services = [
+  {
+    num: '01',
+    title: 'Custom Snapchat Face Filters',
+    desc: 'Create unique Snapchat lenses that transform the camera into an interactive brand experience. From simple face effects to detailed 3D face-tracked experiences, we develop custom filters around your creative direction.',
+    features: [
+      'Custom face filters and overlays',
+      '3D face tracking and attachments',
+      'Facial expressions and interactions',
+      'Animated effects and visual elements',
+    ],
+  },
+  {
+    num: '02',
+    title: '3D Product Try-On Experiences',
+    desc: 'Allow customers to explore products through augmented reality. We create interactive virtual try-on experiences that help brands present products in a more engaging way.',
+    features: [
+      'Virtual product visualization',
+      '3D accessories and product models',
+      'Interactive product interactions',
+      'Brand-focused AR experiences',
+    ],
+  },
+  {
+    num: '03',
+    title: 'Festival & Cultural AR Lenses',
+    desc: 'Bring celebrations and cultural moments to life with custom augmented reality filters. Create memorable experiences for Onam, Vishu, Christmas, Eid, Janmashtami, and other special occasions.',
+    features: [
+      'Festival-themed face filters',
+      'Traditional 3D accessories',
+      'Cultural animations and effects',
+      'Branded celebration campaigns',
+    ],
+  },
+  {
+    num: '04',
+    title: 'Interactive AR Games & Experiences',
+    desc: 'Turn your Snapchat lens into an interactive experience with mini-games, challenges, random selection mechanics, and engaging camera-based interactions.',
+    features: [
+      'Interactive mini-games',
+      'Head movement interactions',
+      'Random selection mechanics',
+      'Score and challenge experiences',
+    ],
+  },
+  {
+    num: '05',
+    title: 'Snap WebAR Experiences',
+    desc: 'Create browser-accessible augmented reality experiences using supported Snap WebAR technologies. Help audiences discover interactive brand experiences through compatible links and browser-based launches.',
+    features: [
+      'Browser-based AR experiences',
+      'Interactive 3D experiences',
+      'Campaign launch links',
+      'QR-based discovery experiences',
+    ],
+  },
+  {
+    num: '06',
+    title: 'AR Brand Activations & Campaigns',
+    desc: 'Bring your marketing campaigns to life with custom branded lenses designed for audience participation, social sharing, events, and product promotions.',
+    features: [
+      'Custom branded AR campaigns',
+      'Event and activation filters',
+      'Campaign creative direction',
+      'Promotional QR and social assets',
+    ],
+  },
+];
+
+const featuredProjects = [
+  {
+    id: '01',
+    tag: 'INTERACTIVE AR GAME',
+    name: 'Mohanlal Magic',
+    description:
+      'Interactive 1-to-10 blind movie ranking filter built in Lens Studio with high replay and share rates.',
+    tags: ['Lens Studio', 'Interactive Game', 'Head Tracking'],
+    videoId: 'v54crFVtzZs',
+    lensUrl: 'https://lens.snap.com/experience/31ba51c3-1e66-44d4-bacc-a8bd06058de7',
+  },
+  {
+    id: '02',
+    tag: 'CULTURAL AR EXPERIENCE',
+    name: 'Onam Special',
+    description:
+      'Festive Maveli avatar, red aviator shades, and floating marigold petal particles designed for Kerala celebrations.',
+    tags: ['Festival Lens', '3D Elements', 'Face Tracking'],
+    videoId: '6HEuCA8yfjA',
+    lensUrl: 'https://lens.snap.com/experience/d3bbaae6-fba7-445a-9621-b6536458cb98',
+  },
+  {
+    id: '03',
+    tag: '3D HEAD TRACKING',
+    name: 'Krishna Janmashtami',
+    description:
+      'Detailed 3D peacock-feather mukut crown, floral garland, and traditional tilak tracked cleanly to head motion.',
+    tags: ['3D Head Tracking', 'Traditional Design', 'Floral Elements', 'Lens Studio'],
+    videoId: 'iUkpLJn3ke8',
+    lensUrl: 'https://lens.snap.com/experience/c7e25794-a35c-4f30-8911-a78e968a459d',
+  },
+];
+
+const capabilities = [
+  'Face Tracking',
+  'Head Tracking',
+  'Hand Tracking',
+  '3D Object Tracking',
+  'World Effects',
+  'Segmentation',
+  'Visual Scripting',
+  'Interactive Animations',
+  '3D Asset Integration',
+  'Particle Effects',
+  'Custom Shaders',
+  'Audio-Reactive Effects',
+];
+
+const technologies = [
+  'Snapchat Lens Studio',
+  'Snap WebAR',
+  'Blender',
+  '3D Modeling',
+  'JavaScript',
+  'Visual Scripting',
+  'Custom Materials',
+  'Animation',
+];
+
+const process = [
+  {
+    num: '01',
+    title: 'Creative Discovery',
+    desc: 'We understand your brand, target audience, campaign objectives, visual direction, and the type of AR experience you want to create.',
+  },
+  {
+    num: '02',
+    title: 'Concept & Experience Design',
+    desc: 'We plan the lens interaction, visual elements, user journey, and creative direction before starting development.',
+  },
+  {
+    num: '03',
+    title: 'AR Development',
+    desc: 'We build the experience in Lens Studio, integrating 3D assets, tracking, interactions, animations, and other required features.',
+  },
+  {
+    num: '04',
+    title: 'Testing & Optimization',
+    desc: 'We test the lens across supported devices, refine interactions, and optimize assets and performance.',
+  },
+  {
+    num: '05',
+    title: 'Publishing & Delivery',
+    desc: 'We prepare the approved lens for publishing, provide supported launch links and QR assets, and hand over campaign materials.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'What is a custom Snapchat AR lens?',
+    a: 'A custom Snapchat AR lens is an interactive augmented reality camera experience developed for Snapchat. It can include face filters, 3D objects, animations, games, virtual try-ons, and branded visual effects.',
+  },
+  {
+    q: 'How much does Snapchat lens development cost in India?',
+    a: 'Pricing depends on complexity, 3D assets, tracking requirements, interactions, animation, and campaign deliverables. A simple face filter generally requires less development than a custom interactive AR game. Contact us for a project quotation.',
+  },
+  {
+    q: 'Can you create Snapchat filters for businesses in Kerala?',
+    a: 'Yes. Xdot Reality is based in Pala, Kottayam, and works with brands, businesses, creators, and organizations across Kerala and internationally.',
+  },
+  {
+    q: 'Can you develop AR filters for Onam and other festivals?',
+    a: 'Yes. We develop custom festival lenses featuring traditional visual elements, 3D accessories, animations, and branded campaign experiences.',
+  },
+  {
+    q: 'Can Snapchat lenses include 3D models?',
+    a: 'Yes. Depending on the experience, lenses can include 3D characters, accessories, product models, environmental elements, animations, and interactive objects.',
+  },
+  {
+    q: 'Can users access Snapchat lenses through QR codes?',
+    a: 'Yes. Published lenses can be promoted through supported Snapcodes and shareable lens links. QR-based discovery can make campaign participation easier.',
+  },
+  {
+    q: 'How long does it take to develop a custom Snapchat lens?',
+    a: 'A simple lens may take a few days, while advanced 3D experiences and interactive games can take longer. The timeline depends on creative complexity, asset requirements, revisions, and testing.',
+  },
+  {
+    q: 'Do you create AR experiences outside Snapchat?',
+    a: 'Yes. We also explore browser-based WebAR experiences and other supported AR technologies depending on the project requirements and platform capabilities.',
+  },
+];
+
+const contactUrl = '/#start-project';
+---
+
+<Layout
+  title="Custom Snapchat AR Lens Development Kerala | Xdot Reality"
+  description="Looking for custom Snapchat AR lens development in Kerala? Xdot Reality creates branded Snapchat filters, 3D face effects, virtual try-ons, interactive AR games and festival lenses in Pala, Kottayam and worldwide."
+>
+  <!-- HERO -->
+  <section class="relative overflow-hidden border-b border-white/[0.06]">
+    <div class="absolute top-10 right-[-100px] w-[350px] h-[350px] rounded-full bg-[#FACC15]/[0.06] blur-[110px] pointer-events-none"></div>
+
+    <div class="relative max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <div class="max-w-3xl">
+        <div class="flex flex-wrap items-center gap-2 mb-7">
+          <span class="font-mono-label text-[10px] tracking-widest text-[#FACC15] uppercase">
+            AUGMENTED REALITY / SNAPCHAT
+          </span>
+          <span class="text-white/20">•</span>
+          <span class="text-xs text-[#A1A1AA]">Pala, Kottayam, Kerala</span>
+        </div>
+
+        <h1 class="font-grotesk font-bold text-4xl sm:text-6xl lg:text-[68px] leading-[1.05] tracking-tight text-white mb-7">
+          Custom Snapchat AR Lenses &
+          <span class="text-[#FACC15]">Interactive Experiences.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#A1A1AA] leading-relaxed max-w-2xl mb-9">
+          We design and develop custom Snapchat filters, branded AR lenses, 3D product try-ons, festival experiences, and interactive camera games. Turn your brand into an experience people can explore, enjoy, and share.
+        </p>
+
+        <div class="flex flex-wrap gap-3">
+          <a href={contactUrl} class="rounded-full bg-[#FACC15] hover:bg-[#fde047] text-black text-sm font-semibold px-7 py-3.5 transition-colors">
+            Create an AR Lens →
+          </a>
+          <a href="https://wa.me/918281642394" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/20 hover:border-[#FACC15] text-white text-sm px-7 py-3.5 transition-colors">
+            Discuss Your Idea ↗
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-7 gap-y-3 mt-10 text-xs text-[#A1A1AA]">
+          <span>✦ Custom Snapchat Filters</span>
+          <span>✦ 3D AR Experiences</span>
+          <span>✦ Lens Studio</span>
+          <span>✦ Brand Activations</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+      <div>
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          01 / THE WORLD OF SOCIAL AR
+        </span>
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white leading-tight mt-5">
+          Beyond filters.
+          <span class="text-[#FACC15]">Experiences that connect brands and people.</span>
+        </h2>
+      </div>
+
+      <div class="space-y-5 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
+        <p>
+          Augmented reality is changing how people interact with digital content. Instead of simply viewing an advertisement, audiences can become part of the experience through their smartphone cameras.
+        </p>
+        <p>
+          At <strong class="text-white">Xdot Reality</strong>, we create custom Snapchat AR lenses for brands, creators, events, and businesses. Our experiences combine interactive design, 3D visuals, camera tracking, animations, and creative mechanics.
+        </p>
+        <p>
+          From a simple branded face filter to a complex interactive AR game, we turn creative ideas into camera experiences designed for real-world campaigns.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="bg-[#101013] border-y border-white/[0.06]">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div class="max-w-2xl mb-12">
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          02 / OUR AR SERVICES
+        </span>
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-4 mb-4">
+          Custom AR solutions for every campaign.
+        </h2>
+        <p class="text-sm text-[#A1A1AA] leading-relaxed">
+          Explore our augmented reality development capabilities and discover how your brand can use interactive camera experiences.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {services.map((service) => (
+          <article class="rounded-2xl bg-[#17171B] border border-white/[0.07] p-6 sm:p-8 hover:border-[#FACC15]/40 transition-colors">
+            <span class="font-mono-label text-xs text-[#FACC15]">{service.num} / AR CAPABILITIES</span>
+
+            <h3 class="font-grotesk font-semibold text-xl text-white mt-5 mb-3">
+              {service.title}
+            </h3>
+
+            <p class="text-sm text-[#A1A1AA] leading-relaxed mb-7">
+              {service.desc}
+            </p>
+
+            <div class="space-y-3 border-t border-white/[0.08] pt-5">
+              {service.features.map((feature) => (
+                <div class="flex items-start gap-3 text-sm text-[#D4D4D8]">
+                  <span class="text-[#FACC15]">✓</span>
+                  <span>{feature}</span>
+                </div>
+              ))}
+            </div>
+
+            <a href={contactUrl} class="inline-flex text-xs font-semibold text-[#FACC15] mt-7 hover:text-white transition-colors">
+              Discuss this experience →
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          03 / AR DEVELOPMENT CAPABILITIES
+        </span>
+
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-5 mb-5">
+          Technology that makes AR interactive.
+        </h2>
+
+        <p class="text-sm text-[#A1A1AA] leading-relaxed">
+          Our development approach combines real-time tracking, 3D elements, visual scripting, and interactive logic to create engaging augmented reality experiences.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-[#151518] border border-white/[0.08] p-7 sm:p-9">
+        <div class="flex flex-wrap gap-2.5">
+          {capabilities.map((item) => (
+            <span class="rounded-full bg-white/[0.045] border border-white/10 px-4 py-3 text-sm text-white">
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMPAIGN USE CASES -->
+  <section class="bg-[#101013] border-y border-white/[0.06]">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div class="max-w-2xl mb-12">
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          04 / INDUSTRIES & APPLICATIONS
+        </span>
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-4 mb-4">
+          Where can augmented reality make an impact?
+        </h2>
+        <p class="text-sm text-[#A1A1AA] leading-relaxed">
+          AR experiences can support brand awareness, product discovery, audience participation, and event engagement across different industries.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {[
+          ['01', 'Fashion & Beauty', 'Virtual accessories, makeup concepts, and interactive product try-ons.'],
+          ['02', 'Retail & E-commerce', 'Interactive product demonstrations and branded camera experiences.'],
+          ['03', 'Festivals & Events', 'Custom Onam, Vishu, Christmas, and event-themed AR filters.'],
+          ['04', 'Entertainment', 'Movie promotions, fan games, interactive ranking challenges, and creator campaigns.'],
+          ['05', 'Education', 'Interactive learning concepts and creative educational camera experiences.'],
+          ['06', 'Corporate Brands', 'Branded activations, product launches, and social engagement campaigns.'],
+        ].map(([num, title, desc]) => (
+          <div class="rounded-xl border border-white/[0.07] bg-[#17171B] p-6">
+            <span class="font-mono-label text-xs text-[#FACC15]">{num}</span>
+            <h3 class="text-base font-semibold text-white mt-4 mb-3">{title}</h3>
+            <p class="text-sm text-[#A1A1AA] leading-relaxed">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS (PLAYABLE 9:16 YOUTUBE SHORTS) -->
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+    <div class="max-w-2xl mb-12">
+      <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+        05 / SELECTED AR EXPERIENCES
+      </span>
+      <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-4 mb-4">
+        AR experiences created by Xdot Reality.
+      </h2>
+      <p class="text-sm text-[#A1A1AA] leading-relaxed">
+        Tap play to watch the demo video right here, or launch the lens directly on Snapchat.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {featuredProjects.map((project) => (
+        <article class="rounded-3xl bg-[#17171B] border border-white/[0.08] p-5 flex flex-col justify-between hover:border-[#FACC15]/40 transition-colors">
+          <div>
+            <!-- 9:16 Click-to-Play Video Facade -->
+            <div
+              data-yt-facade
+              data-video-id={project.videoId}
+              data-title={`${project.name} AR Lens Demo`}
+              class="relative w-full aspect-[9/16] rounded-2xl overflow-hidden border border-white/10 bg-[#08080A] mb-5 group cursor-pointer"
+            >
+              <img
+                src={`https://i.ytimg.com/vi/${project.videoId}/oar2.jpg`}
+                onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${project.videoId}/hqdefault.jpg';`}
+                alt={`${project.name} Snapchat AR lens demo`}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+
+              <button
+                type="button"
+                aria-label={`Play ${project.name} AR Lens Demo`}
+                class="absolute inset-0 flex items-center justify-center cursor-pointer"
+              >
+                <span class="h-14 w-14 rounded-full bg-[#FACC15] text-[#08080A] flex items-center justify-center shadow-[0_0_20px_rgba(250,204,21,0.35)] group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+              </button>
+
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+                <span class="font-mono-label text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/80 border border-white/15 text-[#FACC15]">
+                  {project.tag}
+                </span>
+                <span class="font-mono-label text-[10px] px-2 py-0.5 rounded bg-black/80 text-white/90">
+                  #{project.id}
+                </span>
+              </div>
+
+              <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-xs text-white/90 pointer-events-none">
+                <span class="font-medium">Watch Demo</span>
+                <span class="font-mono-label text-[10px] text-[#FACC15]">9:16 SHORT</span>
+              </div>
+            </div>
+
+            <h3 class="font-grotesk text-xl font-semibold text-white mb-2">
+              {project.name}
+            </h3>
+            <p class="text-sm text-[#A1A1AA] leading-relaxed mb-4">
+              {project.description}
+            </p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              {project.tags.map((tag) => (
+                <span class="text-[10px] rounded-full border border-white/10 px-3 py-1 text-[#D4D4D8]">{tag}</span>
+              ))}
+            </div>
+          </div>
+
+          <a
+            href={project.lensUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full rounded-full bg-[#18181C] hover:bg-[#FACC15] border border-white/15 hover:border-[#FACC15] text-white hover:text-[#08080A] font-semibold text-xs sm:text-sm py-3 px-5 inline-flex items-center justify-center gap-2 transition-colors"
+          >
+            <span>Try Lens on Snap</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="bg-[#101013] border-y border-white/[0.06]">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div class="max-w-2xl mb-12">
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          06 / OUR DEVELOPMENT PROCESS
+        </span>
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-4 mb-4">
+          From creative concept to live AR lens.
+        </h2>
+        <p class="text-sm text-[#A1A1AA] leading-relaxed">
+          Every AR project follows a structured creative and technical workflow.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+        {process.map((step) => (
+          <div class="bg-[#17171B] border border-white/[0.08] rounded-xl p-5">
+            <span class="font-mono-label text-sm text-[#FACC15]">{step.num}</span>
+            <h3 class="text-base text-white font-semibold mt-5 mb-3">{step.title}</h3>
+            <p class="text-xs text-[#A1A1AA] leading-relaxed">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGY -->
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          07 / OUR TOOLKIT
+        </span>
+
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-5 mb-5">
+          Built using modern AR development tools.
+        </h2>
+
+        <p class="text-sm text-[#A1A1AA] leading-relaxed">
+          We use specialized AR creation tools and 3D workflows to bring creative ideas into real-time camera experiences.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-[#151518] border border-white/[0.08] p-7 sm:p-9">
+        <div class="flex flex-wrap gap-2.5">
+          {technologies.map((tech) => (
+            <span class="rounded-full bg-white/[0.045] border border-white/10 px-4 py-3 text-sm text-white">
+              {tech}
+            </span>
+          ))}
+        </div>
+        <p class="text-xs text-[#71717A] leading-relaxed mt-8 border-t border-white/[0.08] pt-6">
+          The tools and technical approach are selected according to lens requirements, supported platform capabilities, and project complexity.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION SEO -->
+  <section class="bg-[#101013] border-y border-white/[0.06]">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div class="max-w-3xl">
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          08 / AR LENS DEVELOPMENT IN KERALA
+        </span>
+
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-4 mb-6">
+          Custom Snapchat filter development in Kerala.
+        </h2>
+
+        <div class="space-y-5 text-sm text-[#A1A1AA] leading-relaxed">
+          <p>
+            Brands in Kerala are constantly looking for creative ways to connect with audiences through digital campaigns. Augmented reality offers an interactive approach that goes beyond traditional advertising.
+          </p>
+
+          <p>
+            Xdot Reality is an augmented reality and creative technology studio based in <strong class="text-white">Pala, Kottayam, Kerala</strong>. We develop custom Snapchat filters and AR experiences for businesses, creators, events, and organizations.
+          </p>
+
+          <p>
+            From branded Snapchat lenses in Kottayam to festival AR campaigns in Kochi and interactive experiences for international brands, we work with clients across different locations.
+          </p>
+
+          <p>
+            If you are searching for Snapchat lens developers in India or a custom AR development studio in Kerala, we can help turn your campaign concept into an interactive experience.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mt-8">
+          {['Pala', 'Kottayam', 'Kochi', 'Ernakulam', 'Kerala', 'India', 'Worldwide'].map((location) => (
+            <span class="text-xs text-[#D4D4D8] border border-white/10 rounded-full px-4 py-2">{location}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+    <div class="max-w-2xl mb-10">
+      <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+        09 / FREQUENTLY ASKED QUESTIONS
+      </span>
+      <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-4 mb-4">
+        Questions about Snapchat AR lens development.
+      </h2>
+      <p class="text-sm text-[#A1A1AA] leading-relaxed">
+        Learn more about custom Snapchat filters, augmented reality campaigns, and our development process.
+      </p>
+    </div>
+
+    <div class="max-w-3xl space-y-3">
+      {faqs.map((faq) => (
+        <details class="group rounded-xl border border-white/[0.08] bg-[#151518] p-5">
+          <summary class="list-none cursor-pointer flex items-center justify-between gap-4 text-sm font-medium text-white">
+            {faq.q}
+            <span class="text-[#FACC15] text-lg group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-sm text-[#A1A1AA] leading-relaxed mt-4">
+            {faq.a}
+          </p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28">
+    <div class="rounded-3xl bg-[#FACC15] p-8 sm:p-14 text-[#08080A]">
+      <span class="font-mono-label text-[10px] uppercase tracking-widest">
+        XDOT REALITY / AUGMENTED REALITY STUDIO
+      </span>
+
+      <h2 class="font-grotesk font-bold text-3xl sm:text-5xl leading-tight tracking-tight max-w-2xl mt-5 mb-5">
+        Have an AR idea? Let's bring it to life.
+      </h2>
+
+      <p class="text-sm sm:text-base text-black/70 max-w-xl leading-relaxed mb-8">
+        Tell us about your brand, campaign, or creative idea. Let's create an augmented reality experience people will remember.
+      </p>
+
+      <div class="flex flex-wrap gap-3">
+        <a href={contactUrl} class="rounded-full bg-[#08080A] text-white px-7 py-3.5 text-sm font-semibold hover:bg-black/80 transition-colors">
+          Start an AR Project →
+        </a>
+
+        <a href="https://wa.me/918281642394" target="_blank" rel="noopener noreferrer" class="rounded-full border border-black/25 px-7 py-3.5 text-sm font-semibold hover:bg-black/5 transition-colors">
+          WhatsApp Us ↗
+        </a>
+      </div>
+
+      <p class="text-xs text-black/60 mt-7">
+        Pala, Kottayam, Kerala · AR experiences for brands worldwide.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const bindVideoFacades = () => {
+    const facades = document.querySelectorAll<HTMLElement>('[data-yt-facade]');
+    let activeFacade: HTMLElement | null = null;
+
+    const resetFacade = (el: HTMLElement | null) => {
+      if (!el || !el.dataset.posterHtml) return;
+      el.innerHTML = el.dataset.posterHtml;
+      delete el.dataset.playing;
+    };
+
+    facades.forEach((facade) => {
+      if (facade.dataset.bound === 'true') return;
+      facade.dataset.bound = 'true';
+      facade.dataset.posterHtml = facade.innerHTML;
+
+      facade.addEventListener('click', () => {
+        if (facade.dataset.playing === 'true') return;
+
+        if (activeFacade && activeFacade !== facade) {
+          resetFacade(activeFacade);
+        }
+
+        const videoId = facade.dataset.videoId;
+        const title = facade.dataset.title || 'AR Lens Demo';
+        if (!videoId) return;
+
+        facade.dataset.playing = 'true';
+        activeFacade = facade;
+
+        facade.innerHTML = `
+          <iframe
+            class="w-full h-full"
+            src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1"
+            title="${title}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        `;
+      });
+    });
+  };
+
+  bindVideoFacades();
+  document.addEventListener('astro:page-load', bindVideoFacades);
+</script>

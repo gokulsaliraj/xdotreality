@@ -1,17 +1,79 @@
 ---
 // src/components/Footer.astro
 const currentYear = new Date().getFullYear();
+
+const navigationLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services' },
+  { label: 'About', href: '/about' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const serviceLinks = [
+  { label: 'Website Development Kerala', href: '/services/website-development-kerala' },
+  { label: 'Snapchat AR Lenses', href: '/services/snapchat-ar-lenses' },
+  { label: 'YouTube Effects', href: '/services/youtube-effects' },
+  { label: 'Website Security', href: '/services/website-security' },
+];
 ---
 
-<footer class="border-t border-white/[0.07] bg-[#08080A] text-[#A1A1AA]">
-  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+<footer class="relative overflow-hidden border-t border-white/[0.08] bg-[#08080A] text-[#A1A1AA]">
+  <!-- Subtle top highlight line -->
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-[#FACC15]/40 to-transparent"
+  ></span>
+
+  <!-- Subtle ambient glow -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[520px] h-[220px] rounded-full bg-[#FACC15]/[0.04] blur-[100px]"
+  ></div>
+
+  <div class="relative max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16 pb-10">
+    <!-- Top CTA Strip -->
+    <div class="rounded-3xl border border-white/[0.08] bg-[#101014] p-6 sm:p-8 mb-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+          <span class="font-mono-label text-[10px] uppercase tracking-widest text-[#D4D4D8]">
+            Available for projects
+          </span>
+        </div>
+        <h3 class="font-grotesk font-semibold text-xl sm:text-2xl text-white tracking-tight">
+          Have a website, AR lens, or security project in mind?
+        </h3>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <button
+          type="button"
+          data-open-brief
+          class="group rounded-full bg-[#FACC15] hover:bg-[#fde047] text-[#08080A] text-xs sm:text-sm font-semibold px-6 py-3 inline-flex items-center gap-2 shadow-[0_0_24px_-6px_rgba(250,204,21,0.45)] transition-all cursor-pointer"
+        >
+          <span>Start a project</span>
+          <span class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+        </button>
+        <a
+          href="https://wa.me/918281642394"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-full border border-white/15 bg-white/[0.03] hover:border-[#FACC15]/50 hover:text-white text-[#D4D4D8] text-xs sm:text-sm font-medium px-5 py-3 transition-colors"
+        >
+          WhatsApp ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/[0.07]">
       <!-- Brand Column -->
-      <div class="lg:col-span-6 space-y-4">
+      <div class="lg:col-span-4 space-y-4">
         <a href="/" class="inline-flex items-center gap-2.5 group">
           <img
             src="/media/xdotfooter.avif"
-            alt="Xdot Reality logo"
+            alt="xdot reality logo"
             width="28"
             height="35"
             class="h-7 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
@@ -21,43 +83,61 @@ const currentYear = new Date().getFullYear();
             xdot reality
           </span>
         </a>
-        <p class="text-sm text-[#9CA3AF] max-w-sm leading-relaxed">
-          Web development and creative tech studio in Pala, Kottayam—building high-speed brand websites, interactive web apps,
-          and custom AR filters for Instagram &amp; Snapchat.
+        <p class="text-sm text-[#9CA3AF] max-w-xs leading-relaxed">
+          Web development, custom AR lens, and website security studio based in Pala, Kottayam—building fast digital experiences for brands in Kerala and worldwide.
         </p>
-        <div class="pt-1">
-          <button
-            type="button"
-            data-open-brief
-            class="rounded-full bg-[#FACC15] hover:bg-[#fde047] text-[#08080A] text-xs font-semibold px-5 py-2.5 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-          >
-            <span>Start a project</span>
-            <span>↗</span>
-          </button>
-        </div>
+        <p class="text-xs text-[#71717A] font-mono-label">
+          Pala, Kottayam, Kerala ·{' '}
+          <a href="tel:+918281642394" class="hover:text-[#FACC15] transition-colors">
+            +91 82816 42394
+          </a>
+        </p>
       </div>
 
-      <!-- Solutions -->
-      <div class="lg:col-span-4 space-y-3">
-        <h4 class="font-mono-label text-[11px] uppercase text-white">Capabilities</h4>
+      <!-- Navigation Column -->
+      <div class="lg:col-span-2 space-y-3">
+        <h4 class="font-mono-label text-[11px] uppercase tracking-wider text-white">Navigation</h4>
         <ul class="space-y-2.5 text-sm">
-          <li><a href="/services" class="hover:text-white transition-colors">Brand Websites &amp; Landing Pages</a></li>
-          <li><a href="/#webar-lenses" class="hover:text-white transition-colors">Custom Snapchat Lenses</a></li>
-          <li><a href="/services" class="hover:text-white transition-colors">Instagram &amp; YouTube Effects</a></li>
-          <li><a href="/#webar-lenses" class="hover:text-white transition-colors">Browser WebAR Experiences</a></li>
+          {navigationLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="inline-flex items-center gap-1.5 hover:text-[#FACC15] hover:translate-x-0.5 transition-all duration-200"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
 
-      <!-- Social & Connect -->
+      <!-- Services Column -->
+      <div class="lg:col-span-4 space-y-3">
+        <h4 class="font-mono-label text-[11px] uppercase tracking-wider text-white">Services</h4>
+        <ul class="space-y-2.5 text-sm">
+          {serviceLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="inline-flex items-center gap-1.5 hover:text-[#FACC15] hover:translate-x-0.5 transition-all duration-200"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Connect Column -->
       <div class="lg:col-span-2 space-y-3">
-        <h4 class="font-mono-label text-[11px] uppercase text-white">Connect</h4>
+        <h4 class="font-mono-label text-[11px] uppercase tracking-wider text-white">Connect</h4>
         <ul class="space-y-2.5 text-sm">
           <li>
             <a
               href="https://www.snapchat.com/add/xdot_reality"
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-[#FACC15] transition-colors"
+              class="inline-flex items-center gap-1 hover:text-[#FACC15] hover:translate-x-0.5 transition-all duration-200"
             >
               Snapchat ↗
             </a>
@@ -67,13 +147,16 @@ const currentYear = new Date().getFullYear();
               href="https://www.instagram.com/xdot_reality"
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-[#FACC15] transition-colors"
+              class="inline-flex items-center gap-1 hover:text-[#FACC15] hover:translate-x-0.5 transition-all duration-200"
             >
               Instagram ↗
             </a>
           </li>
           <li>
-            <a href="/contact" class="hover:text-[#FACC15] transition-colors">
+            <a
+              href="/contact"
+              class="inline-flex items-center gap-1 hover:text-[#FACC15] hover:translate-x-0.5 transition-all duration-200"
+            >
               Book a Call
             </a>
           </li>
@@ -82,12 +165,23 @@ const currentYear = new Date().getFullYear();
     </div>
 
     <!-- Bottom Legal Bar -->
-    <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#71717A]">
+    <div class="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#71717A]">
       <p>© {currentYear} xdot reality · Pala, Kottayam. All rights reserved.</p>
       <div class="flex items-center gap-6">
-        <a href="/#" class="hover:text-white transition-colors">Privacy Policy</a>
-        <a href="/#" class="hover:text-white transition-colors">Terms of Service</a>
+        <a href="/sitemap" class="hover:text-white transition-colors">Sitemap</a>
+        <a href="/privacy-policy" class="hover:text-white transition-colors">Privacy Policy</a>
+        <a href="/terms" class="hover:text-white transition-colors">Terms of Service</a>
       </div>
+    </div>
+
+    <!-- Subtle Decorative Background Wordmark -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none select-none mt-8 -mb-6 sm:-mb-10 text-center overflow-hidden"
+    >
+      <span class="font-grotesk font-bold text-[13vw] sm:text-[110px] leading-none tracking-[-0.04em] text-white/[0.03] whitespace-nowrap">
+        xdot reality
+      </span>
     </div>
   </div>
 </footer>

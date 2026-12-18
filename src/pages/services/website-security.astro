@@ -1,0 +1,458 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const services = [
+  {
+    num: '01',
+    title: 'WordPress & Web Vulnerability Audits',
+    desc: 'A thorough check of your website codebase, plugins, themes, user roles, and server configuration to find weak spots before attackers exploit them.',
+    features: [
+      'Plugin, theme & core version audit',
+      'Exposed admin, API & file permission checks',
+      'OWASP-aligned web vulnerability review',
+      'Actionable security fix report',
+    ],
+  },
+  {
+    num: '02',
+    title: 'Malware Cleanup & Hacked Site Recovery',
+    desc: 'If your site is redirecting visitors, showing spam links, flagged by Google, or injected with suspicious scripts, we trace and clean the infection properly.',
+    features: [
+      'Malicious file & database injection cleanup',
+      'Backdoor & unauthorized admin removal',
+      'Google blacklist & Safe Browsing review prep',
+      'Post-cleanup hardening to reduce repeat risk',
+    ],
+  },
+  {
+    num: '03',
+    title: 'Cloudflare WAF, SSL & DNS Protection',
+    desc: 'Put a fast security layer in front of your website to filter abusive traffic, block automated bots, fix SSL misconfigurations, and lock down your DNS.',
+    features: [
+      'Cloudflare WAF & bot protection rules',
+      'SSL/TLS & HTTPS redirect setup',
+      'DNS audit, cleanup & email record checks (SPF/DKIM)',
+      'Rate limiting & login page shielding',
+    ],
+  },
+  {
+    num: '04',
+    title: 'Server & CMS Hardening',
+    desc: 'Lock down your WordPress or custom web app with strong authentication, minimal attack surface, and proper file-level protections.',
+    features: [
+      'Two-factor authentication & login hardening',
+      'Security headers (CSP, HSTS, X-Frame-Options)',
+      'File editor restrictions & wp-config hardening',
+      'Wordfence firewall & alert configuration',
+    ],
+  },
+  {
+    num: '05',
+    title: 'Automated Backups & Disaster Recovery',
+    desc: 'Make sure a bad plugin update or server failure does not wipe out your business site with scheduled, off-site backups and tested restore workflows.',
+    features: [
+      'Automated daily or weekly off-site backups',
+      'Database & media library protection',
+      'Safe staging & pre-update checkpoints',
+      'Fast restoration workflow documentation',
+    ],
+  },
+  {
+    num: '06',
+    title: 'Security + Speed Optimization',
+    desc: 'Security fixes go hand-in-hand with performance. We strip bloated scripts, remove suspicious redirects, and tune caching so your site stays clean and fast.',
+    features: [
+      'Core Web Vitals & bloat cleanup',
+      'Caching & CDN optimization via Cloudflare',
+      'Removal of broken or unsafe third-party scripts',
+      'Ongoing maintenance & update guidance',
+    ],
+  },
+];
+
+const capabilities = [
+  'Cloudflare WAF',
+  'Wordfence Security',
+  'Malware Removal',
+  'SSL / TLS Hardening',
+  'DNS Security',
+  'UpdraftPlus Backups',
+  'Security Headers',
+  '2FA & Login Shield',
+  'Bot & Spam Filtering',
+  'Spam Link Cleanup',
+  'Database Auditing',
+  'Uptime Monitoring',
+];
+
+const technologies = [
+  'WordPress',
+  'Cloudflare',
+  'Wordfence',
+  'UpdraftPlus',
+  'FluentSMTP',
+  'cPanel / Hostinger',
+  'SSL / HTTPS',
+  'REST API Security',
+];
+
+const process = [
+  {
+    num: '01',
+    title: 'Intake & Quick Scan',
+    desc: 'We review your domain, hosting setup, CMS version, and any active symptoms such as redirects, downtime, or warnings.',
+  },
+  {
+    num: '02',
+    title: 'Full Security Audit',
+    desc: 'We inspect files, database entries, user accounts, DNS records, SSL configuration, and active plugins or scripts.',
+  },
+  {
+    num: '03',
+    title: 'Cleanup & Hardening',
+    desc: 'We remove identified threats, patch outdated components, tighten permissions, and configure firewall and login rules.',
+  },
+  {
+    num: '04',
+    title: 'Backup & Verification',
+    desc: 'We set up automated backups, re-scan the cleaned site, and test key forms, checkout flows, and mobile performance.',
+  },
+  {
+    num: '05',
+    title: 'Handover & Guidance',
+    desc: 'You receive a plain-language summary of what we fixed, updated credentials guidance, and simple ongoing security habits.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'My WordPress site is redirecting to spam pages. Can you fix it?',
+    a: 'Yes. We inspect your files, database tables, cron jobs, and admin users to remove the injection and any backdoors, then harden the site with firewall and update rules to help prevent re-infection.',
+  },
+  {
+    q: 'Do you audit websites that are not built on WordPress?',
+    a: 'Yes. While many small business sites in Kerala run on WordPress, we also audit DNS, SSL, Cloudflare WAF rules, security headers, and common vulnerabilities on custom HTML, React, Astro, and PHP websites.',
+  },
+  {
+    q: 'Will securing my website slow it down?',
+    a: 'No. In most cases, cleaning up malicious scripts and adding Cloudflare caching and WAF protection makes the website noticeably faster and more reliable.',
+  },
+  {
+    q: 'How long does malware cleanup or a security audit take?',
+    a: 'A standard security audit and hardening pass typically takes 1 to 3 days. Urgent hacked-site cleanups depend on the size of the infection and hosting access.',
+  },
+  {
+    q: 'Do you work with businesses in Pala, Kottayam, and across Kerala?',
+    a: 'Yes. xdot reality is based in Pala, Kottayam, Kerala, and we handle website security audits, WordPress cleanup, and Cloudflare setup for clients locally and worldwide.',
+  },
+  {
+    q: 'How much does a website security audit or cleanup cost?',
+    a: 'Pricing depends on whether you need a preventive audit and hardening setup or an urgent malware cleanup and recovery. Contact us with your website URL for a quick estimate.',
+  },
+];
+
+const contactUrl = '/#start-project';
+---
+
+<Layout
+  title="Website Security Audits & WordPress Hardening Kerala | xdot reality"
+  description="Protect your business website with vulnerability audits, WordPress malware cleanup, Cloudflare WAF, SSL/DNS hardening, and automated backups in Pala, Kottayam, Kerala."
+>
+  <!-- HERO -->
+  <section class="relative overflow-hidden border-b border-white/[0.06]">
+    <div class="absolute top-10 right-[-100px] w-[350px] h-[350px] rounded-full bg-[#FACC15]/[0.06] blur-[110px] pointer-events-none"></div>
+
+    <div class="relative max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <div class="max-w-3xl">
+        <div class="flex flex-wrap items-center gap-2 mb-7">
+          <span class="font-mono-label text-[10px] tracking-widest text-[#FACC15] uppercase">
+            WEB SECURITY / HARDENING &amp; AUDITS
+          </span>
+          <span class="text-white/20">•</span>
+          <span class="text-xs text-[#A1A1AA]">Pala, Kottayam, Kerala</span>
+        </div>
+
+        <h1 class="font-grotesk font-bold text-4xl sm:text-6xl lg:text-[68px] leading-[1.05] tracking-tight text-white mb-7">
+          Website Security &amp;
+          <span class="text-[#FACC15]">Malware Cleanup.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#A1A1AA] leading-relaxed max-w-2xl mb-9">
+          Keep your business website safe from malware injections, spam redirects, unauthorized logins, and downtime. We handle practical security audits, WordPress hardening, Cloudflare WAF setup, and automated backups.
+        </p>
+
+        <div class="flex flex-wrap gap-3">
+          <a href={contactUrl} class="rounded-full bg-[#FACC15] hover:bg-[#fde047] text-black text-sm font-semibold px-7 py-3.5 transition-colors">
+            Request Security Audit →
+          </a>
+          <a href="https://wa.me/918281642394" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/20 hover:border-[#FACC15] text-white text-sm px-7 py-3.5 transition-colors">
+            Urgent Hacked Site Help ↗
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-7 gap-y-3 mt-10 text-xs text-[#A1A1AA]">
+          <span>✦ Vulnerability Audits</span>
+          <span>✦ Malware Removal</span>
+          <span>✦ Cloudflare WAF &amp; DNS</span>
+          <span>✦ WordPress Hardening</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+      <div>
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          01 / WHY WEB SECURITY MATTERS
+        </span>
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white leading-tight mt-5">
+          Small gaps invite big downtime.
+          <span class="text-[#FACC15]">Fix the root cause, not just the symptom.</span>
+        </h2>
+      </div>
+
+      <div class="space-y-5 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
+        <p>
+          Most hacked business websites are not targeted by hand—they are hit by automated bots scanning for outdated plugins, weak admin passwords, misconfigured DNS records, or exposed files.
+        </p>
+        <p>
+          At <strong class="text-white">xdot reality</strong>, we look past quick plugin installs to actually inspect your files, database, DNS, and server settings. Whether you need a preventive audit or recovery after a malware injection, we keep the process clear and practical.
+        </p>
+        <p>
+          If your site is already clean, we harden it properly and set up reliable backups so you can focus on running your business.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="bg-[#101013] border-y border-white/[0.06]">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div class="max-w-2xl mb-12">
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          02 / OUR SECURITY SERVICES
+        </span>
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-4 mb-4">
+          Practical protection for WordPress &amp; custom sites.
+        </h2>
+        <p class="text-sm text-[#A1A1AA] leading-relaxed">
+          From urgent hacked-site recovery to proactive hardening, WAF rules, and off-site backups.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {services.map((service) => (
+          <article class="rounded-2xl bg-[#17171B] border border-white/[0.07] p-6 sm:p-8 hover:border-[#FACC15]/40 transition-colors">
+            <span class="font-mono-label text-xs text-[#FACC15]">{service.num} / SECURITY CAPABILITIES</span>
+
+            <h3 class="font-grotesk font-semibold text-xl text-white mt-5 mb-3">
+              {service.title}
+            </h3>
+
+            <p class="text-sm text-[#A1A1AA] leading-relaxed mb-7">
+              {service.desc}
+            </p>
+
+            <div class="space-y-3 border-t border-white/[0.08] pt-5">
+              {service.features.map((feature) => (
+                <div class="flex items-start gap-3 text-sm text-[#D4D4D8]">
+                  <span class="text-[#FACC15]">✓</span>
+                  <span>{feature}</span>
+                </div>
+              ))}
+            </div>
+
+            <a href={contactUrl} class="inline-flex text-xs font-semibold text-[#FACC15] mt-7 hover:text-white transition-colors">
+              Request this service →
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          03 / PROTECTION CHECKLIST
+        </span>
+
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-5 mb-5">
+          Layered defense for modern business websites.
+        </h2>
+
+        <p class="text-sm text-[#A1A1AA] leading-relaxed">
+          We combine DNS-level filtering, CMS hardening, login protection, and clean backups to reduce risk and keep recovery simple.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-[#151518] border border-white/[0.08] p-7 sm:p-9">
+        <div class="flex flex-wrap gap-2.5">
+          {capabilities.map((item) => (
+            <span class="rounded-full bg-white/[0.045] border border-white/10 px-4 py-3 text-sm text-white">
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="bg-[#101013] border-y border-white/[0.06]">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div class="max-w-2xl mb-12">
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          04 / HOW WE WORK
+        </span>
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-4 mb-4">
+          From inspection to a hardened site.
+        </h2>
+        <p class="text-sm text-[#A1A1AA] leading-relaxed">
+          A straightforward five-step process with clear reporting and no unnecessary jargon.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+        {process.map((step) => (
+          <div class="bg-[#17171B] border border-white/[0.08] rounded-xl p-5">
+            <span class="font-mono-label text-sm text-[#FACC15]">{step.num}</span>
+            <h3 class="text-base text-white font-semibold mt-5 mb-3">{step.title}</h3>
+            <p class="text-xs text-[#A1A1AA] leading-relaxed">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGY -->
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          05 / OUR TOOLKIT
+        </span>
+
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-5 mb-5">
+          Trusted tools configured the right way.
+        </h2>
+
+        <p class="text-sm text-[#A1A1AA] leading-relaxed">
+          We configure industry-standard firewall, backup, DNS, and CMS security tools properly—so they protect your site without breaking forms, checkouts, or speed.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-[#151518] border border-white/[0.08] p-7 sm:p-9">
+        <div class="flex flex-wrap gap-2.5">
+          {technologies.map((tech) => (
+            <span class="rounded-full bg-white/[0.045] border border-white/10 px-4 py-3 text-sm text-white">
+              {tech}
+            </span>
+          ))}
+        </div>
+        <p class="text-xs text-[#71717A] leading-relaxed mt-8 border-t border-white/[0.08] pt-6">
+          Need training for your staff too? We also run practical cyber security awareness sessions for offices, schools, and colleges in Pala, Kottayam, and online.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION SEO -->
+  <section class="bg-[#101013] border-y border-white/[0.06]">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div class="max-w-3xl">
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          06 / WEBSITE SECURITY IN KERALA
+        </span>
+
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-4 mb-6">
+          Reliable website security support in Kerala.
+        </h2>
+
+        <div class="space-y-5 text-sm text-[#A1A1AA] leading-relaxed">
+          <p>
+            When a business website goes down or starts showing spam links, getting fast, honest technical help matters.
+          </p>
+
+          <p>
+            Based in <strong class="text-white">Pala, Kottayam, Kerala</strong>, xdot reality helps local businesses, agencies, and international clients audit, clean up, and harden their WordPress and custom websites.
+          </p>
+
+          <p>
+            Whether you are in Kottayam, Kochi, Ernakulam, or managing a website remotely, we can review your setup and lock it down cleanly.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mt-8">
+          {['Pala', 'Kottayam', 'Kochi', 'Ernakulam', 'Kerala', 'India', 'Worldwide'].map((location) => (
+            <span class="text-xs text-[#D4D4D8] border border-white/10 rounded-full px-4 py-2">{location}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+    <div class="max-w-2xl mb-10">
+      <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+        07 / FREQUENTLY ASKED QUESTIONS
+      </span>
+      <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-4 mb-4">
+        Questions about website security &amp; cleanup.
+      </h2>
+      <p class="text-sm text-[#A1A1AA] leading-relaxed">
+        Quick answers on audits, WordPress malware removal, Cloudflare setup, and pricing.
+      </p>
+    </div>
+
+    <div class="max-w-3xl space-y-3">
+      {faqs.map((faq) => (
+        <details class="group rounded-xl border border-white/[0.08] bg-[#151518] p-5">
+          <summary class="list-none cursor-pointer flex items-center justify-between gap-4 text-sm font-medium text-white">
+            {faq.q}
+            <span class="text-[#FACC15] text-lg group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-sm text-[#A1A1AA] leading-relaxed mt-4">
+            {faq.a}
+          </p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28">
+    <div class="rounded-3xl bg-[#FACC15] p-8 sm:p-14 text-[#08080A]">
+      <span class="font-mono-label text-[10px] uppercase tracking-widest">
+        XDOT REALITY / WEBSITE SECURITY
+      </span>
+
+      <h2 class="font-grotesk font-bold text-3xl sm:text-5xl leading-tight tracking-tight max-w-2xl mt-5 mb-5">
+        Need a security check or urgent cleanup?
+      </h2>
+
+      <p class="text-sm sm:text-base text-black/70 max-w-xl leading-relaxed mb-8">
+        Send us your website URL and tell us what you’re noticing. We’ll get back to you with clear next steps.
+      </p>
+
+      <div class="flex flex-wrap gap-3">
+        <a href={contactUrl} class="rounded-full bg-[#08080A] text-white px-7 py-3.5 text-sm font-semibold hover:bg-black/80 transition-colors">
+          Request Security Audit →
+        </a>
+
+        <a href="https://wa.me/918281642394" target="_blank" rel="noopener noreferrer" class="rounded-full border border-black/25 px-7 py-3.5 text-sm font-semibold hover:bg-black/5 transition-colors">
+          WhatsApp Us ↗
+        </a>
+      </div>
+
+      <p class="text-xs text-black/60 mt-7">
+        Pala, Kottayam, Kerala · Website security for businesses worldwide.
+      </p>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,425 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const services = [
+  {
+    num: '01',
+    title: 'Interactive Shorts Games & Rankings',
+    desc: 'Build tap-to-lock prediction filters, blind-ranking challenges, quizzes, and interactive games using node-based visual scripting and math operations designed for high replay and share rates on YouTube Shorts.',
+    features: [
+      'Visual scripting & custom game logic',
+      'Math nodes (Random, Clamp, Remap, Min/Max)',
+      'Tap, timer & interactive state triggers',
+      'Creator & fandom ranking challenges',
+    ],
+  },
+  {
+    num: '02',
+    title: 'Face Effects & 3D Accessories',
+    desc: 'Transform the Shorts camera with custom Face Paint, Face Accessories, Stretch distortion points, and depth-rich 3D (.glb) models paired with custom lighting for realistic highlights and shadows.',
+    features: [
+      '3D models (.glb) with custom lighting',
+      'Face Paint (makeup, tattoos & overlays)',
+      'Face Accessories (2D images & 3D props)',
+      'Face Stretch with custom stretch points',
+    ],
+  },
+  {
+    num: '03',
+    title: 'Generative AI Shorts Effects',
+    desc: 'Use YouTube Effect Maker’s built-in AI Image and AI Video features to transform static snapshots or animate images using text prompts—turning simple camera moments into shareable Shorts.',
+    features: [
+      'AI Image transformations from text prompts',
+      'AI Video animations from captured images',
+      'Camera Snapshot photo capture inside effects',
+      'Prompt-driven creative workflows',
+    ],
+  },
+  {
+    num: '04',
+    title: 'Color Filters, LUTs & Particles',
+    desc: 'Give every Short a signature mood using custom Color Filters (LUT uploads), dynamic Particle systems like sparkles, confetti, or smoke, and interactive Draw tools for screen drawing.',
+    features: [
+      'Custom Color Filters & LUT uploads',
+      'Particles (sparkles, confetti, smoke)',
+      'Screen drawing (Draw) interactions',
+      'Custom image & asset management',
+    ],
+  },
+  {
+    num: '05',
+    title: 'Camera Feed & Body Segmentation',
+    desc: 'Remove backgrounds cleanly with Body Segmentation so effects target either the subject or background, and craft Picture-in-Picture, photo booth, or face-zoom layouts using Camera Feed.',
+    features: [
+      'Body Segmentation & background removal',
+      'Picture-in-Picture & photo booth layouts',
+      'Face zoom & dynamic camera feeds',
+      '2D/3D transform & rendering order control',
+    ],
+  },
+  {
+    num: '06',
+    title: 'Brand Channel Collaboration & Publishing',
+    desc: 'We can collaborate directly on your YouTube channel using delegated permissions—building, editing, testing, and submitting custom Shorts effects on your brand’s behalf without sharing passwords.',
+    features: [
+      'Delegated channel Editor workflow',
+      'Thumbnail & metadata compliance setup',
+      'Mobile QR code preview & file-size checks',
+      'Effect analytics tracking (Views & Videos)',
+    ],
+  },
+];
+
+const capabilities = [
+  'Visual Scripting',
+  '3D Models (.glb)',
+  'Body Segmentation',
+  'Face Accessories',
+  'Face Paint & Stretch',
+  'Color Filters & LUTs',
+  'Particle Systems',
+  'AI Image Nodes',
+  'AI Video Nodes',
+  'Camera Snapshot',
+  'Camera Feed & PiP',
+  'Screen Drawing',
+];
+
+const technologies = [
+  'YouTube Effect Maker',
+  'Visual Scripting',
+  'Blender (3D .glb)',
+  'Custom LUTs',
+  'GenAI Nodes',
+  'Lighting & Materials',
+  'Math Logic Nodes',
+  'Mobile QR Preview',
+];
+
+const process = [
+  {
+    num: '01',
+    title: 'Concept & Hook Strategy',
+    desc: 'We define the creative mechanic—ranking game, 3D face accessory, LUT color grade, or AI transform—around your Shorts audience.',
+  },
+  {
+    num: '02',
+    title: 'Asset & 3D Design',
+    desc: 'We prepare 2D overlays, custom LUTs, face paint references, or lightweight 3D (.glb) models tuned for smooth mobile playback.',
+  },
+  {
+    num: '03',
+    title: 'Effect Maker Build',
+    desc: 'We assemble objects, segmentation, lighting, particles, GenAI features, and visual scripting inside effects.youtube.com.',
+  },
+  {
+    num: '04',
+    title: 'Desktop & QR Testing',
+    desc: 'We preview on desktop webcam models and scan the QR code in the YouTube mobile app to verify memory limits and responsiveness.',
+  },
+  {
+    num: '05',
+    title: 'Submission & Analytics',
+    desc: 'We finalize the effect name and square thumbnail, submit for YouTube review, and help track Views and Videos created.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'What is YouTube Effect Maker?',
+    a: 'YouTube Effect Maker (effects.youtube.com) is YouTube’s official web-based tool for building, previewing, and publishing custom camera effects and interactive filters directly onto YouTube Shorts.',
+  },
+  {
+    q: 'Can you publish effects directly on our brand’s YouTube channel?',
+    a: 'Yes. If granted delegated channel permissions, we can create, edit, and publish effects directly for your channel—without you ever sharing your password.',
+  },
+  {
+    q: 'What requirements apply to use YouTube Effect Maker?',
+    a: 'Effect Maker runs on desktop web browsers and requires a YouTube account with access to advanced creator features, adult status, and availability in a supported region.',
+  },
+  {
+    q: 'What types of features can be included in a custom YouTube effect?',
+    a: 'Effects can combine Face Paint, Face Accessories, Stretch distortion, Body Segmentation, 3D (.glb) models with lighting, Particles, LUT Color Filters, Camera Snapshot, Camera Feed (PiP/photo booths), Draw, AI Image, AI Video, and node-based Visual Scripting.',
+  },
+  {
+    q: 'How much does custom YouTube effect development cost in India?',
+    a: 'Pricing depends on complexity—such as simple LUTs and overlays versus custom 3D (.glb) models, GenAI workflows, or scripted mini-games. Contact us with your idea for a tailored quotation.',
+  },
+  {
+    q: 'How do we track how our YouTube effect performs?',
+    a: 'YouTube Effect Maker includes built-in effect analytics showing Views (total views on YouTube videos using the effect) and Videos (total videos created with the effect).',
+  },
+];
+
+const contactUrl = '/#start-project';
+---
+
+<Layout
+  title="Custom YouTube Shorts Effects Development Kerala | Xdot Reality"
+  description="Looking for custom YouTube Shorts effects and Effect Maker development in Kerala? Xdot Reality builds interactive Shorts games, 3D face filters, LUTs, and AI effects in Pala, Kottayam and worldwide."
+>
+  <!-- HERO -->
+  <section class="relative overflow-hidden border-b border-white/[0.06]">
+    <div class="absolute top-10 right-[-100px] w-[350px] h-[350px] rounded-full bg-[#FACC15]/[0.06] blur-[110px] pointer-events-none"></div>
+
+    <div class="relative max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <div class="max-w-3xl">
+        <div class="flex flex-wrap items-center gap-2 mb-7">
+          <span class="font-mono-label text-[10px] tracking-widest text-[#FACC15] uppercase">
+            YOUTUBE SHORTS / EFFECT MAKER
+          </span>
+          <span class="text-white/20">•</span>
+          <span class="text-xs text-[#A1A1AA]">Pala, Kottayam, Kerala</span>
+        </div>
+
+        <h1 class="font-grotesk font-bold text-4xl sm:text-6xl lg:text-[68px] leading-[1.05] tracking-tight text-white mb-7">
+          Custom YouTube Effects &amp;
+          <span class="text-[#FACC15]">Interactive Shorts Filters.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#A1A1AA] leading-relaxed max-w-2xl mb-9">
+          We design and build custom YouTube Shorts effects using YouTube Effect Maker—from visual-scripted ranking games and 3D (.glb) face accessories to custom LUTs, body segmentation, and AI-powered transformations.
+        </p>
+
+        <div class="flex flex-wrap gap-3">
+          <a href={contactUrl} class="rounded-full bg-[#FACC15] hover:bg-[#fde047] text-black text-sm font-semibold px-7 py-3.5 transition-colors">
+            Create a YouTube Effect →
+          </a>
+          <a href="https://wa.me/918281642394" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/20 hover:border-[#FACC15] text-white text-sm px-7 py-3.5 transition-colors">
+            Discuss Your Idea ↗
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-7 gap-y-3 mt-10 text-xs text-[#A1A1AA]">
+          <span>✦ YouTube Effect Maker</span>
+          <span>✦ Visual Scripting &amp; Games</span>
+          <span>✦ 3D Models (.glb) &amp; GenAI</span>
+          <span>✦ Brand Channel Publishing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+      <div>
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          01 / SHORTS-FIRST INTERACTIVITY
+        </span>
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white leading-tight mt-5">
+          Turn viewers into creators.
+          <span class="text-[#FACC15]">Built for the YouTube Shorts camera.</span>
+        </h2>
+      </div>
+
+      <div class="space-y-5 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
+        <p>
+          YouTube Effect Maker lets brands and creators publish reusable camera effects straight onto YouTube Shorts. Audiences can record, remix, and share your campaign directly from their own channels.
+        </p>
+        <p>
+          At <strong class="text-white">xdot reality</strong>, we combine node-based visual scripting, lightweight 3D (.glb) assets, custom LUT color grades, body segmentation, and GenAI nodes to build effects that stay well within YouTube’s file size and memory limits.
+        </p>
+        <p>
+          Whether you need a viral ranking challenge for a Malayalam film release or a branded effect published directly through delegated channel permissions, we handle the build end to end.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="bg-[#101013] border-y border-white/[0.06]">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div class="max-w-2xl mb-12">
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          02 / OUR YOUTUBE EFFECT SERVICES
+        </span>
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-4 mb-4">
+          Custom Shorts effects for every campaign.
+        </h2>
+        <p class="text-sm text-[#A1A1AA] leading-relaxed">
+          From lightweight LUT color filters to scripted interactive games and AI-driven animations.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {services.map((service) => (
+          <article class="rounded-2xl bg-[#17171B] border border-white/[0.07] p-6 sm:p-8 hover:border-[#FACC15]/40 transition-colors">
+            <span class="font-mono-label text-xs text-[#FACC15]">{service.num} / EFFECT CAPABILITIES</span>
+
+            <h3 class="font-grotesk font-semibold text-xl text-white mt-5 mb-3">
+              {service.title}
+            </h3>
+
+            <p class="text-sm text-[#A1A1AA] leading-relaxed mb-7">
+              {service.desc}
+            </p>
+
+            <div class="space-y-3 border-t border-white/[0.08] pt-5">
+              {service.features.map((feature) => (
+                <div class="flex items-start gap-3 text-sm text-[#D4D4D8]">
+                  <span class="text-[#FACC15]">✓</span>
+                  <span>{feature}</span>
+                </div>
+              ))}
+            </div>
+
+            <a href={contactUrl} class="inline-flex text-xs font-semibold text-[#FACC15] mt-7 hover:text-white transition-colors">
+              Discuss this effect →
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          03 / EFFECT MAKER CAPABILITIES
+        </span>
+
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-5 mb-5">
+          Interactive logic, 3D depth &amp; GenAI tools.
+        </h2>
+
+        <p class="text-sm text-[#A1A1AA] leading-relaxed">
+          We engineer custom Shorts experiences combining real-time camera feeds, body segmentation, 3D lighting, and visual scripting math nodes.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-[#151518] border border-white/[0.08] p-7 sm:p-9">
+        <div class="flex flex-wrap gap-2.5">
+          {capabilities.map((item) => (
+            <span class="rounded-full bg-white/[0.045] border border-white/10 px-4 py-3 text-sm text-white">
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="bg-[#101013] border-y border-white/[0.06]">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div class="max-w-2xl mb-12">
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          04 / OUR DEVELOPMENT PROCESS
+        </span>
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-4 mb-4">
+          From creative concept to live Shorts effect.
+        </h2>
+        <p class="text-sm text-[#A1A1AA] leading-relaxed">
+          Every YouTube effect follows a streamlined creative, scripting, and QA workflow.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+        {process.map((step) => (
+          <div class="bg-[#17171B] border border-white/[0.08] rounded-xl p-5">
+            <span class="font-mono-label text-sm text-[#FACC15]">{step.num}</span>
+            <h3 class="text-base text-white font-semibold mt-5 mb-3">{step.title}</h3>
+            <p class="text-xs text-[#A1A1AA] leading-relaxed">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGY -->
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          05 / OUR TOOLKIT
+        </span>
+
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-5 mb-5">
+          Built with YouTube Effect Maker &amp; 3D workflows.
+        </h2>
+
+        <p class="text-sm text-[#A1A1AA] leading-relaxed">
+          We optimize textures, LUTs, and 3D (.glb) models so your effect passes YouTube Effect Maker’s size and memory limits cleanly.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-[#151518] border border-white/[0.08] p-7 sm:p-9">
+        <div class="flex flex-wrap gap-2.5">
+          {technologies.map((tech) => (
+            <span class="rounded-full bg-white/[0.045] border border-white/10 px-4 py-3 text-sm text-white">
+              {tech}
+            </span>
+          ))}
+        </div>
+        <p class="text-xs text-[#71717A] leading-relaxed mt-8 border-t border-white/[0.08] pt-6">
+          Analytics inside Effect Maker track total Views and Videos created once your effect passes review and goes live.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-[#101013] border-y border-white/[0.06]">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div class="max-w-2xl mb-10">
+        <span class="font-mono-label text-[10px] text-[#FACC15] tracking-widest uppercase">
+          06 / FREQUENTLY ASKED QUESTIONS
+        </span>
+        <h2 class="font-grotesk font-bold text-3xl sm:text-4xl text-white mt-4 mb-4">
+          Questions about YouTube Shorts effects.
+        </h2>
+        <p class="text-sm text-[#A1A1AA] leading-relaxed">
+          Everything you need to know about custom YouTube Effect Maker development and brand publishing.
+        </p>
+      </div>
+
+      <div class="max-w-3xl space-y-3">
+        {faqs.map((faq) => (
+          <details class="group rounded-xl border border-white/[0.08] bg-[#151518] p-5">
+            <summary class="list-none cursor-pointer flex items-center justify-between gap-4 text-sm font-medium text-white">
+              {faq.q}
+              <span class="text-[#FACC15] text-lg group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="text-sm text-[#A1A1AA] leading-relaxed mt-4">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:pb-28">
+    <div class="rounded-3xl bg-[#FACC15] p-8 sm:p-14 text-[#08080A]">
+      <span class="font-mono-label text-[10px] uppercase tracking-widest">
+        XDOT REALITY / YOUTUBE EFFECTS STUDIO
+      </span>
+
+      <h2 class="font-grotesk font-bold text-3xl sm:text-5xl leading-tight tracking-tight max-w-2xl mt-5 mb-5">
+        Ready to launch a custom Shorts effect?
+      </h2>
+
+      <p class="text-sm sm:text-base text-black/70 max-w-xl leading-relaxed mb-8">
+        Tell us about your channel, campaign, or game idea. We’ll turn it into a playable YouTube Shorts effect.
+      </p>
+
+      <div class="flex flex-wrap gap-3">
+        <a href={contactUrl} class="rounded-full bg-[#08080A] text-white px-7 py-3.5 text-sm font-semibold hover:bg-black/80 transition-colors">
+          Start a YouTube Effect →
+        </a>
+
+        <a href="https://wa.me/918281642394" target="_blank" rel="noopener noreferrer" class="rounded-full border border-black/25 px-7 py-3.5 text-sm font-semibold hover:bg-black/5 transition-colors">
+          WhatsApp Us ↗
+        </a>
+      </div>
+
+      <p class="text-xs text-black/60 mt-7">
+        Pala, Kottayam, Kerala · Custom YouTube Effects for creators &amp; brands worldwide.
+      </p>
+    </div>
+  </section>
+</Layout>
