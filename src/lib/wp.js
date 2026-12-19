@@ -119,7 +119,8 @@ export async function getPosts(limit = 10) {
   try {
     const res = await fetch(url, { headers: FETCH_HEADERS });
     if (!res.ok) {
-      console.error(`[WP API] getPosts failed: HTTP ${res.status} ${res.statusText} (${url})`);
+      const body = await res.text().catch(() => '');
+      console.error(`[WP API] getPosts failed: HTTP ${res.status} ${res.statusText} (${url}) -> ${body.slice(0, 300)}`);
       return FALLBACK_POSTS.slice(0, limit);
     }
     const data = await res.json();
