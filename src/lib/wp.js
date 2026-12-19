@@ -3,10 +3,19 @@ const WP_API = (
   import.meta.env.PUBLIC_WP_API || 'https://cms.xdotreality.com/wp-json/wp/v2'
 ).replace(/\/$/, '');
 
+const WP_USER = import.meta.env.WP_USER || process.env.WP_USER;
+const WP_APP_PASSWORD = import.meta.env.WP_APP_PASSWORD || process.env.WP_APP_PASSWORD;
+
 const FETCH_HEADERS = {
   Accept: 'application/json',
   'User-Agent': 'Mozilla/5.0 (compatible; AstroBuild/1.0; +https://xdotreality.com)',
 };
+
+if (WP_USER && WP_APP_PASSWORD) {
+  const credentials = Buffer.from(`${WP_USER}:${WP_APP_PASSWORD}`).toString('base64');
+  FETCH_HEADERS['Authorization'] = `Basic ${credentials}`;
+}
+console.log(`[WP API] Auth header attached: ${Boolean(WP_USER && WP_APP_PASSWORD)}`);
 
 export function decodeEntities(str = '') {
   return String(str)
